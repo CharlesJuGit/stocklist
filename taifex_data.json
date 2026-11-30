@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-11-30",
-      "oil_z": 0.0654,
-      "yield_z": 1.2723,
-      "sp_z": 0.1705,
+      "oil_z": 0.0563,
+      "yield_z": 1.2666,
+      "sp_z": 0.1693,
       "hormuz_z": 1.52,
-      "composite": 0.6718
+      "composite": 0.6684
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-09-21 17:53",
-      "trigger": "schedule",
-      "inst": "2026-09-21",
-      "fut": "2026-09-21",
-      "tx": "2026-09-21",
-      "nq": "2026-09-21"
-    },
     {
       "at": "2026-09-21 18:37",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-11-30",
       "tx": "2026-11-30",
       "nq": "2026-11-30"
+    },
+    {
+      "at": "2026-12-01 00:48",
+      "trigger": "schedule",
+      "inst": "2026-11-30",
+      "fut": "2026-11-30",
+      "tx": "2026-11-30",
+      "nq": "2026-11-30"
     }
   ],
   "daily_summary": [
@@ -5894,11 +5894,18 @@
       "n_runs": 1,
       "latency_min": 467,
       "stale": false
+    },
+    {
+      "date": "2026-12-01",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-11-30",
+    "fetched": "2026-12-01",
     "list": [
       {
         "sym": "TSM",
@@ -5923,10 +5930,10 @@
     },
     "mxf": {
       "high": 50265,
-      "last": 39177,
-      "date": "2026-11-30",
+      "last": 40287,
+      "date": "2026-11-09",
       "year": 2026
     }
   },
-  "updated_at": "2026-11-30T15:17:55Z"
+  "updated_at": "2026-11-30T16:49:33Z"
 }
