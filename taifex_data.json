@@ -7,9 +7,9 @@
     "mtxF": 6742,
     "mtxT": -29,
     "mtxD": -1213,
-    "tmxF": 0,
+    "tmxF": 13155,
     "tmxT": 0,
-    "tmxD": 0
+    "tmxD": -30963
   },
   "options": {
     "bc": 36511,
@@ -19,11 +19,11 @@
     "sp_amt": 1934493
   },
   "institute": {
-    "date": "20261130",
-    "foreign": 342.5,
-    "trust": 124.4,
-    "dealer": 69.9,
-    "total": 536.8
+    "date": "20261127",
+    "foreign": -296.3,
+    "trust": 85.2,
+    "dealer": -2.0,
+    "total": -213.1
   },
   "settlement_date": "2026-12-16",
   "recent_settlement_dates": [
@@ -1227,7 +1227,7 @@
       "pressure": 108298,
       "tdays": 12,
       "ratio": 9025,
-      "retail_total": -5500,
+      "retail_total": -1938,
       "opt_strategy": "偏多",
       "foreign": 342.5,
       "trust": 124.4,
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-11-30",
-      "oil_z": -0.0156,
+      "oil_z": -0.0241,
       "yield_z": 1.127,
       "sp_z": 0.2153,
       "hormuz_z": 1.52,
-      "composite": 0.604
+      "composite": 0.6019
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-09-21 23:19",
-      "trigger": "schedule",
-      "inst": "2026-09-21",
-      "fut": "2026-09-21",
-      "tx": "2026-09-21",
-      "nq": "2026-09-21"
-    },
     {
       "at": "2026-09-21 23:54",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-11-30",
       "tx": "2026-11-30",
       "nq": "2026-11-30"
+    },
+    {
+      "at": "2026-12-01 06:41",
+      "trigger": "schedule",
+      "inst": "2026-11-27",
+      "fut": "2026-11-30",
+      "tx": "2026-11-30",
+      "nq": "2026-11-30"
     }
   ],
   "daily_summary": [
@@ -5898,7 +5898,7 @@
     {
       "date": "2026-12-01",
       "first_same_day_inst_at": null,
-      "n_runs": 3,
+      "n_runs": 4,
       "latency_min": null,
       "stale": false
     }
@@ -5935,5 +5935,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-11-30T21:40:41Z"
+  "updated_at": "2026-11-30T22:42:30Z"
 }
