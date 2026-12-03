@@ -7,9 +7,9 @@
     "mtxF": 7733,
     "mtxT": -28,
     "mtxD": -476,
-    "tmxF": 8630,
+    "tmxF": 0,
     "tmxT": 0,
-    "tmxD": -31943
+    "tmxD": 0
   },
   "options": {
     "bc": 32135,
@@ -1227,7 +1227,7 @@
       "pressure": 106142,
       "tdays": 10,
       "ratio": 10614,
-      "retail_total": -2566,
+      "retail_total": -7229,
       "opt_strategy": "偏多",
       "foreign": -2.7,
       "trust": 49.1,
@@ -1370,12 +1370,12 @@
     "nq": {
       "yesterday": {
         "date": "2026-12-03",
-        "high": 27530,
+        "high": 27599,
         "low": 27193,
-        "range": 337
+        "range": 406
       },
       "avg20": 979,
-      "category": "低",
+      "category": "小",
       "history": [
         {
           "date": "2026-11-06",
@@ -1493,9 +1493,9 @@
         },
         {
           "date": "2026-12-03",
-          "high": 27530,
+          "high": 27599,
           "low": 27193,
-          "range": 337
+          "range": 406
         }
       ]
     }
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-09-23 17:16",
-      "trigger": "schedule",
-      "inst": "2026-09-23",
-      "fut": "2026-09-23",
-      "tx": "2026-09-23",
-      "nq": "2026-09-23"
-    },
     {
       "at": "2026-09-23 17:53",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-02",
       "tx": "2026-12-02",
       "nq": "2026-12-03"
+    },
+    {
+      "at": "2026-12-03 12:50",
+      "trigger": "schedule",
+      "inst": "2026-12-02",
+      "fut": "2026-12-02",
+      "tx": "2026-12-02",
+      "nq": "2026-12-03"
     }
   ],
   "daily_summary": [
@@ -5912,7 +5912,7 @@
     {
       "date": "2026-12-03",
       "first_same_day_inst_at": null,
-      "n_runs": 1,
+      "n_runs": 2,
       "latency_min": null,
       "stale": false
     }
@@ -5949,5 +5949,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-03T03:43:08Z"
+  "updated_at": "2026-12-03T04:52:17Z"
 }
