@@ -20,10 +20,10 @@
   },
   "institute": {
     "date": "20261203",
-    "foreign": 363.2,
-    "trust": 91.0,
+    "foreign": 343.8,
+    "trust": 92.3,
     "dealer": 72.3,
-    "total": 526.5
+    "total": 508.4
   },
   "settlement_date": "2026-12-16",
   "recent_settlement_dates": [
@@ -1229,8 +1229,8 @@
       "ratio": 11643,
       "retail_total": -5311,
       "opt_strategy": "偏多",
-      "foreign": 363.2,
-      "trust": 91.0,
+      "foreign": 343.8,
+      "trust": 92.3,
       "dealer": 72.3
     }
   ],
@@ -1371,8 +1371,8 @@
       "yesterday": {
         "date": "2026-12-03",
         "high": 27611,
-        "low": 27177,
-        "range": 434
+        "low": 27028,
+        "range": 583
       },
       "avg20": 979,
       "category": "小",
@@ -1494,8 +1494,8 @@
         {
           "date": "2026-12-03",
           "high": 27611,
-          "low": 27177,
-          "range": 434
+          "low": 27028,
+          "range": 583
         }
       ]
     }
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-03",
-      "oil_z": 0.1575,
+      "oil_z": 0.1721,
       "yield_z": 1.5437,
       "sp_z": 0.353,
       "hormuz_z": 1.56,
-      "composite": 0.7271
+      "composite": 0.7307
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-09-23 22:15",
-      "trigger": "schedule",
-      "inst": "2026-09-23",
-      "fut": "2026-09-23",
-      "tx": "2026-09-23",
-      "nq": "2026-09-23"
-    },
     {
       "at": "2026-09-23 23:02",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-03",
       "tx": "2026-12-03",
       "nq": "2026-12-03"
+    },
+    {
+      "at": "2026-12-03 20:37",
+      "trigger": "schedule",
+      "inst": "2026-12-03",
+      "fut": "2026-12-03",
+      "tx": "2026-12-03",
+      "nq": "2026-12-03"
     }
   ],
   "daily_summary": [
@@ -5912,7 +5912,7 @@
     {
       "date": "2026-12-03",
       "first_same_day_inst_at": "18:31",
-      "n_runs": 5,
+      "n_runs": 6,
       "latency_min": 182,
       "stale": false
     }
@@ -5949,5 +5949,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-03T11:39:26Z"
+  "updated_at": "2026-12-03T12:37:25Z"
 }
