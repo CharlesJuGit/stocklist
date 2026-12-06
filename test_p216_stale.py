@@ -91,4 +91,35 @@ print(f"  模擬國定假日 20:00、inst 落後 → stale={stale_hol}")
 assert stale_hol is False, "🔴 B4 失敗：假日誤報"
 print("  ✅ 週六／假日皆不誤報")
 
-print("\n全部通過（B1/B2/B3/B4，純函式測試、未碰網路、未寫 taifex_data.json）。")
+print("\n=== C1（盲點②）：daily_summary 每列帶 is_trading_day，休市日與『交易日全失敗』可區分 ===")
+ds_td = ft.update_daily_summary([], datetime(2026, 9, 18, 10, 0), "2026-09-17", False)   # 週五交易日、inst 未到
+ds_sat = ft.update_daily_summary([], datetime(2026, 9, 19, 10, 0), "2026-09-18", False)  # 週六
+ds_hol = ft.update_daily_summary([], datetime(2026, 10, 10, 10, 0), "2026-10-09", False)  # 模擬國定假日
+for name, d, exp in (("交易日", ds_td, True), ("週六", ds_sat, False), ("國定假日", ds_hol, False)):
+    print(f"  {name}：{d[0]}")
+    assert d[0]["is_trading_day"] is exp, f"🔴 C1 失敗：{name} is_trading_day={d[0]['is_trading_day']}，應為 {exp}"
+    assert d[0]["latency_min"] is None   # 三者 latency 皆 None——正是需要這欄來區分的情境
+print("  ✅ 三列 latency 都是 None，但 is_trading_day 分得出 True / False / False")
+
+print("\n=== C2：舊列（無 is_trading_day 欄）一次性回填；已有值者不覆寫 ===")
+legacy = [
+    {"date": "2026-09-25", "first_same_day_inst_at": None, "n_runs": 3, "latency_min": None, "stale": False},
+    {"date": "2026-09-24", "first_same_day_inst_at": "17:16", "n_runs": 5, "latency_min": 106, "stale": False},
+    {"date": "2026-09-23", "first_same_day_inst_at": "17:16", "n_runs": 5, "latency_min": 106, "stale": False,
+     "is_trading_day": False},   # 刻意放一個「已有值」的列，驗證不覆寫
+]
+out = ft.update_daily_summary(legacy, datetime(2026, 9, 28, 10, 0), "2026-09-24", False)
+byd = {r["date"]: r for r in out}
+print("  回填結果：", {d: r["is_trading_day"] for d, r in byd.items()})
+assert byd["2026-09-25"]["is_trading_day"] is None    # 平日舊列：日曆不可靠 → 留 None 不猜
+assert byd["2026-09-24"]["is_trading_day"] is None
+assert byd["2026-09-23"]["is_trading_day"] is False, "🔴 C2 失敗：已有值被覆寫"
+assert byd["2026-09-24"]["latency_min"] == 106 and byd["2026-09-24"]["first_same_day_inst_at"] == "17:16"  # 既有欄位不動
+print("  ✅ 缺欄回填、已有值不覆寫、其他欄位不動")
+
+print("\n=== C3：回填判不出時留 None、不猜（壞日期字串）===")
+bad = ft.update_daily_summary([{"date": "not-a-date", "n_runs": 1}], datetime(2026, 9, 18, 10, 0), "", False)
+assert next(r for r in bad if r["date"] == "not-a-date")["is_trading_day"] is None
+print("  ✅ 判不出 → None")
+
+print("\n全部通過（B1/B2/B3/B4/C1/C2/C3，純函式測試、未碰網路、未寫 taifex_data.json）。")

@@ -8,6 +8,25 @@
 
 ---
 
+## 2026-12-06（**Feat (Sonnet)**：P2-16 `daily_summary` 加 `is_trading_day` 欄位——盲點②，Opus 2026-09-19 交辦、10-01 上調優先）
+
+**動機**：休市日的 `latency_min=None`（正常）與「交易日整天沒同步」（最嚴重失敗）在摘要列上無法區分，
+reviewer 自己即因此把 09-25／09-28 休市誤判為症狀重演。
+
+**改動（僅 `fetch_taifex.py` `update_daily_summary`；`app.js`／`index.html` 未動，故無需 bump cache-buster）**：
+- 新列寫入 `is_trading_day`（重用既有 `is_trading_day()`，與 `compute_stale` 同一判斷來源，不另寫第二份）。
+- 舊列（部署前產生、無此欄）一次性回填：**週末＝False；平日＝None（未知）**，不猜。
+- 已有值者不覆寫；其他欄位不動。
+
+**⚠ 為何平日舊列不回填 True/False**：實測 `fetch_tw_holidays()`（TWSE holidaySchedule）目前回傳的是
+**2027 年**清單（26 天），查不到 2026 休市日——`is_trading_day(2026-09-25)` 回 True（實為休市）。
+硬補會把休市日寫成 True。該缺陷影響 `is_trading_day`／`compute_stale`／結算日計算，另開案卡處理。
+
+**測試**（`test_p216_stale.py`，純函式、不碰網路）：B1~B4 原有全過；新增 C1（交易日 True／週六 False／假日 False，
+三者 latency 皆 None 仍可區分）、C2（舊列回填：週末 False／平日 None／已有值不覆寫／其他欄位不動）、C3（壞日期留 None）。
+
+---
+
 ## 2026-09-17（**Fix (Sonnet)**：P2-16 追加——`stale` 颱風臨時停市誤報，Opus R 覆審發現）
 
 Opus R 驗收 P2-16 機制時發現：`holidaySchedule` 是**事先公告**的行事曆，不含颱風等臨時停市，

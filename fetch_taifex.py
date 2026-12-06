@@ -1167,12 +1167,27 @@ def update_daily_summary(daily_summary: list, now_tw, inst_date_iso: str, stale:
       比照 `LEDGER_PATH` 慣例）。
     - `latency_min` = `first_same_day_inst_at − 15:30`（TWSE 三大法人發布基準），分鐘。
     - `n_runs`／`stale` 每次呼叫皆更新（反映「本日截至最近一次執行」的狀態）。
-    - 保留**不設上限**（一列僅百餘 bytes）；就地修改並回傳同一個 list。"""
+    - 保留**不設上限**（一列僅百餘 bytes）；就地修改並回傳同一個 list。
+    - 🔴 `is_trading_day`（P2-16 盲點②，2026-09-19 Opus）：每列存「當日是否交易日」，
+      讓判準能把「休市日 latency=None（正常）」與「交易日整天沒同步（最嚴重失敗）」分開。
+      新列由 `is_trading_day()` 判定（與 compute_stale 同一權威來源）；
+      **舊列缺此欄者一次性補齊**（依該列日期重算，已有值者不覆寫）。"""
     today_iso = now_tw.strftime("%Y-%m-%d")
+    for r in daily_summary:   # 回填舊列（部署前產生、沒有 is_trading_day 欄）
+        if "is_trading_day" not in r:
+            # 🔴 只有「週末＝非交易日」是確定的；平日是否休市須靠 holidaySchedule，而該端點目前
+            # 回傳的是下一年度（2027）清單、查不到 2026 的休市日（2026-11-22 實測）→ 平日舊列
+            # 若硬補會把 09-25／09-28 這類休市日誤補成 True。寧可留 None（未知），不猜。
+            try:
+                wd = datetime.strptime(r["date"], "%Y-%m-%d").date().weekday()
+                r["is_trading_day"] = False if wd >= 5 else None
+            except Exception:
+                r["is_trading_day"] = None
     row = next((r for r in daily_summary if r.get("date") == today_iso), None)
     if row is None:
         row = {"date": today_iso, "first_same_day_inst_at": None, "n_runs": 0,
-               "latency_min": None, "stale": False}
+               "latency_min": None, "stale": False,
+               "is_trading_day": bool(is_trading_day(now_tw.date()))}
         daily_summary.append(row)
     row["n_runs"] = row.get("n_runs", 0) + 1
     if row.get("first_same_day_inst_at") is None and inst_date_iso == today_iso:
