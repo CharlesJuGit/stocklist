@@ -1,29 +1,29 @@
 {
-  "date": "20261204",
+  "date": "20261207",
   "futures": {
-    "txF": -103586,
-    "txT": 101523,
-    "txD": -1966,
-    "mtxF": 0,
-    "mtxT": 0,
-    "mtxD": 0,
-    "tmxF": 12596,
+    "txF": -96978,
+    "txT": 97036,
+    "txD": -1920,
+    "mtxF": 5236,
+    "mtxT": -43,
+    "mtxD": 262,
+    "tmxF": 10428,
     "tmxT": 0,
-    "tmxD": -40390
+    "tmxD": -44209
   },
   "options": {
-    "bc": 32124,
-    "sc": 20222,
-    "bp": 13809,
-    "sp": 12273,
-    "sp_amt": 2192570
+    "bc": 36858,
+    "sc": 26035,
+    "bp": 21095,
+    "sp": 18816,
+    "sp_amt": 3111843
   },
   "institute": {
-    "date": "20261204",
-    "foreign": -412.2,
-    "trust": 74.1,
-    "dealer": -49.2,
-    "total": -387.3
+    "date": "20261207",
+    "foreign": -107.1,
+    "trust": -67.2,
+    "dealer": -32.5,
+    "total": -206.8
   },
   "settlement_date": "2026-12-16",
   "recent_settlement_dates": [
@@ -33,26 +33,6 @@
     "2026-12-16"
   ],
   "settlement_history": [
-    {
-      "date": "2026-09-07",
-      "txF": -79399,
-      "mtxF": 2682,
-      "bp": 7401,
-      "sp": 7377,
-      "sp_amt": 49209,
-      "bc": 8039,
-      "sc": 10358,
-      "fut_net": -78728,
-      "opt_net": 24,
-      "pressure": 78728,
-      "tdays": 7,
-      "ratio": 11247,
-      "retail_total": -36,
-      "opt_strategy": "偏空",
-      "foreign": 883.1,
-      "trust": 87.2,
-      "dealer": 156.9
-    },
     {
       "date": "2026-09-08",
       "txF": -82262,
@@ -1232,25 +1212,39 @@
       "foreign": -412.2,
       "trust": 74.1,
       "dealer": -49.2
+    },
+    {
+      "date": "2026-12-07",
+      "txF": -96978,
+      "mtxF": 5236,
+      "bp": 21095,
+      "sp": 18816,
+      "sp_amt": 3111843,
+      "bc": 36858,
+      "sc": 26035,
+      "fut_net": -95669,
+      "opt_net": 2279,
+      "pressure": 95669,
+      "tdays": 7,
+      "ratio": 13667,
+      "retail_total": 1301,
+      "opt_strategy": "偏多",
+      "foreign": -107.1,
+      "trust": -67.2,
+      "dealer": -32.5
     }
   ],
   "volatility": {
     "tx": {
       "yesterday": {
-        "date": "2026-12-04",
-        "high": 42587,
-        "low": 40608,
-        "range": 1979
+        "date": "2026-12-07",
+        "high": 41176,
+        "low": 38847,
+        "range": 2329
       },
-      "avg20": 2729,
+      "avg20": 2598,
       "category": "中",
       "history": [
-        {
-          "date": "2026-11-09",
-          "high": 42317,
-          "low": 39129,
-          "range": 3188
-        },
         {
           "date": "2026-11-10",
           "high": 43108,
@@ -1364,6 +1358,12 @@
           "high": 42587,
           "low": 40608,
           "range": 1979
+        },
+        {
+          "date": "2026-12-07",
+          "high": 41176,
+          "low": 38847,
+          "range": 2329
         }
       ]
     },
@@ -1371,11 +1371,11 @@
       "yesterday": {
         "date": "2026-12-07",
         "high": 27120,
-        "low": 26622,
-        "range": 498
+        "low": 26410,
+        "range": 710
       },
       "avg20": 906,
-      "category": "小",
+      "category": "中",
       "history": [
         {
           "date": "2026-11-10",
@@ -1494,19 +1494,13 @@
         {
           "date": "2026-12-07",
           "high": 27120,
-          "low": 26622,
-          "range": 498
+          "low": 26410,
+          "range": 710
         }
       ]
     }
   },
   "market_volume": [
-    {
-      "date": "2026-10-22",
-      "twse": 9334,
-      "tpex": 2252,
-      "total": 11586
-    },
     {
       "date": "2026-10-27",
       "twse": 10316,
@@ -1680,16 +1674,15 @@
       "twse": 8833,
       "tpex": 1972,
       "total": 10805
+    },
+    {
+      "date": "2026-12-07",
+      "twse": 6914,
+      "tpex": 1117,
+      "total": 8031
     }
   ],
   "market_breadth": [
-    {
-      "date": "2026-11-09",
-      "twse_up": 804,
-      "twse_down": 229,
-      "tpex_up": 727,
-      "tpex_down": 122
-    },
     {
       "date": "2026-11-10",
       "twse_up": 526,
@@ -1822,14 +1815,16 @@
       "twse_down": 715,
       "tpex_up": 274,
       "tpex_down": 526
+    },
+    {
+      "date": "2026-12-07",
+      "twse_up": 85,
+      "twse_down": 966,
+      "tpex_up": 114,
+      "tpex_down": 699
     }
   ],
   "margin_ratio": [
-    {
-      "date": "2026-11-09",
-      "twse": 162.45,
-      "tpex": 154.07
-    },
     {
       "date": "2026-11-10",
       "twse": 167.98,
@@ -1924,17 +1919,14 @@
       "date": "2026-12-04",
       "twse": 169.67,
       "tpex": 163.78
+    },
+    {
+      "date": "2026-12-07",
+      "twse": 159.44,
+      "tpex": 154.54
     }
   ],
   "geo_stress_history": [
-    {
-      "date": "2026-11-09",
-      "oil_z": 0.3042,
-      "yield_z": 1.1239,
-      "sp_z": 0.8068,
-      "hormuz_z": 1.48,
-      "composite": 0.5253
-    },
     {
       "date": "2026-11-10",
       "oil_z": 0.3071,
@@ -2086,29 +2078,30 @@
       "sp_z": 0.0685,
       "hormuz_z": 1.56,
       "composite": 0.7107
+    },
+    {
+      "date": "2026-12-07",
+      "oil_z": -0.005,
+      "yield_z": 1.356,
+      "sp_z": -0.0679,
+      "hormuz_z": 1.56,
+      "composite": 0.7447
     }
   ],
   "basis": {
-    "date": "2026/12/04",
-    "spot": 40963,
+    "date": "2026/12/07",
+    "spot": 38886,
     "curve": [
       {
         "label": "12月",
-        "basis": -273
+        "basis": 1
       },
       {
         "label": "27/01",
-        "basis": -159
+        "basis": 143
       }
     ],
     "history": [
-      {
-        "date": "2026/11/09",
-        "spot": 41662,
-        "near": -239,
-        "next": -184,
-        "quarter": null
-      },
       {
         "date": "2026/11/10",
         "spot": 42712,
@@ -2241,18 +2234,17 @@
         "near": -273,
         "next": -159,
         "quarter": null
+      },
+      {
+        "date": "2026/12/07",
+        "spot": 38886,
+        "near": 1,
+        "next": 143,
+        "quarter": null
       }
     ]
   },
   "update_log": [
-    {
-      "at": "2026-09-25 01:53",
-      "trigger": "schedule",
-      "inst": "2026-09-24",
-      "fut": "2026-09-24",
-      "tx": "2026-09-24",
-      "nq": "2026-09-24"
-    },
     {
       "at": "2026-09-25 17:34",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-04",
       "tx": "2026-12-04",
       "nq": "2026-12-04"
+    },
+    {
+      "at": "2026-12-07 23:05",
+      "trigger": "schedule",
+      "inst": "2026-12-07",
+      "fut": "2026-12-07",
+      "tx": "2026-12-07",
+      "nq": "2026-12-07"
     }
   ],
   "daily_summary": [
@@ -5452,488 +5452,565 @@
       "first_same_day_inst_at": "21:41",
       "n_runs": 4,
       "latency_min": 372,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-18",
       "first_same_day_inst_at": "16:58",
       "n_runs": 8,
       "latency_min": 89,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-19",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-09-21",
       "first_same_day_inst_at": "17:53",
       "n_runs": 5,
       "latency_min": 143,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-22",
       "first_same_day_inst_at": "17:16",
       "n_runs": 9,
       "latency_min": 107,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-23",
       "first_same_day_inst_at": "17:16",
       "n_runs": 8,
       "latency_min": 106,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-24",
       "first_same_day_inst_at": "17:15",
       "n_runs": 8,
       "latency_min": 106,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-25",
       "first_same_day_inst_at": null,
       "n_runs": 8,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-26",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-09-28",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-29",
       "first_same_day_inst_at": "18:37",
       "n_runs": 11,
       "latency_min": 188,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-09-30",
       "first_same_day_inst_at": "18:27",
       "n_runs": 8,
       "latency_min": 177,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-01",
       "first_same_day_inst_at": "18:54",
       "n_runs": 7,
       "latency_min": 204,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-02",
       "first_same_day_inst_at": "18:28",
       "n_runs": 9,
       "latency_min": 178,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-03",
       "first_same_day_inst_at": null,
       "n_runs": 3,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-10-05",
       "first_same_day_inst_at": "19:24",
       "n_runs": 2,
       "latency_min": 234,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-06",
       "first_same_day_inst_at": "19:13",
       "n_runs": 10,
       "latency_min": 224,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-07",
       "first_same_day_inst_at": "19:01",
       "n_runs": 7,
       "latency_min": 211,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-08",
       "first_same_day_inst_at": "19:19",
       "n_runs": 8,
       "latency_min": 230,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-09",
       "first_same_day_inst_at": null,
       "n_runs": 8,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-10",
       "first_same_day_inst_at": null,
       "n_runs": 4,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-10-12",
       "first_same_day_inst_at": "19:53",
       "n_runs": 2,
       "latency_min": 263,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-13",
       "first_same_day_inst_at": "19:42",
       "n_runs": 8,
       "latency_min": 252,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-14",
       "first_same_day_inst_at": "17:28",
       "n_runs": 12,
       "latency_min": 118,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-15",
       "first_same_day_inst_at": "17:06",
       "n_runs": 8,
       "latency_min": 97,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-16",
       "first_same_day_inst_at": "16:59",
       "n_runs": 8,
       "latency_min": 90,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-17",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-10-19",
       "first_same_day_inst_at": "17:49",
       "n_runs": 4,
       "latency_min": 140,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-20",
       "first_same_day_inst_at": "17:23",
       "n_runs": 10,
       "latency_min": 114,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-21",
       "first_same_day_inst_at": "17:19",
       "n_runs": 8,
       "latency_min": 110,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-22",
       "first_same_day_inst_at": "17:21",
       "n_runs": 8,
       "latency_min": 112,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-23",
       "first_same_day_inst_at": null,
       "n_runs": 8,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-24",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-10-26",
       "first_same_day_inst_at": null,
       "n_runs": 4,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-27",
       "first_same_day_inst_at": "17:46",
       "n_runs": 10,
       "latency_min": 136,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-28",
       "first_same_day_inst_at": "18:32",
       "n_runs": 6,
       "latency_min": 182,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-29",
       "first_same_day_inst_at": "18:51",
       "n_runs": 8,
       "latency_min": 202,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-30",
       "first_same_day_inst_at": "18:50",
       "n_runs": 9,
       "latency_min": 200,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-10-31",
       "first_same_day_inst_at": null,
       "n_runs": 3,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-11-02",
       "first_same_day_inst_at": "20:17",
       "n_runs": 2,
       "latency_min": 287,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-03",
       "first_same_day_inst_at": "19:51",
       "n_runs": 8,
       "latency_min": 262,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-04",
       "first_same_day_inst_at": "20:02",
       "n_runs": 8,
       "latency_min": 272,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-05",
       "first_same_day_inst_at": "20:13",
       "n_runs": 8,
       "latency_min": 284,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-06",
       "first_same_day_inst_at": "20:01",
       "n_runs": 8,
       "latency_min": 271,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-07",
       "first_same_day_inst_at": null,
       "n_runs": 6,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-11-09",
       "first_same_day_inst_at": "20:46",
       "n_runs": 2,
       "latency_min": 316,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-10",
       "first_same_day_inst_at": "20:32",
       "n_runs": 8,
       "latency_min": 302,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-11",
       "first_same_day_inst_at": "19:49",
       "n_runs": 8,
       "latency_min": 259,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-12",
       "first_same_day_inst_at": "20:36",
       "n_runs": 8,
       "latency_min": 306,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-13",
       "first_same_day_inst_at": "20:06",
       "n_runs": 8,
       "latency_min": 277,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-14",
       "first_same_day_inst_at": null,
       "n_runs": 6,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-11-16",
       "first_same_day_inst_at": "20:39",
       "n_runs": 2,
       "latency_min": 310,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-17",
       "first_same_day_inst_at": "21:17",
       "n_runs": 8,
       "latency_min": 347,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-18",
       "first_same_day_inst_at": "20:58",
       "n_runs": 8,
       "latency_min": 328,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-19",
       "first_same_day_inst_at": "20:56",
       "n_runs": 8,
       "latency_min": 326,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-20",
       "first_same_day_inst_at": "20:48",
       "n_runs": 8,
       "latency_min": 318,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-21",
       "first_same_day_inst_at": null,
       "n_runs": 6,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-11-23",
       "first_same_day_inst_at": "22:29",
       "n_runs": 2,
       "latency_min": 420,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-24",
       "first_same_day_inst_at": "22:47",
       "n_runs": 8,
       "latency_min": 437,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-25",
       "first_same_day_inst_at": "22:13",
       "n_runs": 8,
       "latency_min": 403,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-26",
       "first_same_day_inst_at": "21:49",
       "n_runs": 8,
       "latency_min": 380,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-27",
       "first_same_day_inst_at": "21:47",
       "n_runs": 8,
       "latency_min": 377,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-11-28",
       "first_same_day_inst_at": null,
       "n_runs": 6,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
     },
     {
       "date": "2026-11-30",
       "first_same_day_inst_at": "23:17",
       "n_runs": 1,
       "latency_min": 467,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-12-01",
       "first_same_day_inst_at": null,
       "n_runs": 7,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-12-02",
       "first_same_day_inst_at": "15:59",
       "n_runs": 8,
       "latency_min": 30,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-12-03",
       "first_same_day_inst_at": "18:31",
       "n_runs": 8,
       "latency_min": 182,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-12-04",
       "first_same_day_inst_at": null,
       "n_runs": 2,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": null
     },
     {
       "date": "2026-12-05",
       "first_same_day_inst_at": null,
       "n_runs": 6,
       "latency_min": null,
-      "stale": false
+      "stale": false,
+      "is_trading_day": false
+    },
+    {
+      "date": "2026-12-07",
+      "first_same_day_inst_at": "23:05",
+      "n_runs": 1,
+      "latency_min": 456,
+      "stale": false,
+      "is_trading_day": true
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-12-05",
+    "fetched": "2026-12-07",
     "list": [
       {
         "sym": "TSM",
@@ -5959,17 +6036,17 @@
   },
   "index_ytd": {
     "year": 2026,
-    "updated": "2026-12-04",
+    "updated": "2026-12-07",
     "otc": {
       "high": 459.56,
       "year": 2026
     },
     "mxf": {
       "high": 50265,
-      "last": 42256,
-      "date": "2026-12-04",
+      "last": 40701,
+      "date": "2026-12-07",
       "year": 2026
     }
   },
-  "updated_at": "2026-12-07T03:41:19Z"
+  "updated_at": "2026-12-07T15:06:17Z"
 }
