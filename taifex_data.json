@@ -1684,13 +1684,6 @@
   ],
   "market_breadth": [
     {
-      "date": "2026-11-16",
-      "twse_up": 99,
-      "twse_down": 948,
-      "tpex_up": 97,
-      "tpex_down": 745
-    },
-    {
       "date": "2026-11-17",
       "twse_up": 234,
       "twse_down": 789,
@@ -1822,6 +1815,13 @@
       "twse_down": 1009,
       "tpex_up": 99,
       "tpex_down": 724
+    },
+    {
+      "date": "2026-12-12",
+      "twse_up": null,
+      "twse_down": null,
+      "tpex_up": 99,
+      "tpex_down": 724
     }
   ],
   "margin_ratio": [
@@ -1927,14 +1927,6 @@
     }
   ],
   "geo_stress_history": [
-    {
-      "date": "2026-11-16",
-      "oil_z": 0.1921,
-      "yield_z": 1.79,
-      "sp_z": 0.4375,
-      "hormuz_z": 1.52,
-      "composite": 0.7662
-    },
     {
       "date": "2026-11-17",
       "oil_z": 0.2223,
@@ -2086,6 +2078,14 @@
       "sp_z": -0.5639,
       "hormuz_z": 1.52,
       "composite": 0.6365
+    },
+    {
+      "date": "2026-12-12",
+      "oil_z": -0.4579,
+      "yield_z": 0.9219,
+      "sp_z": -0.5639,
+      "hormuz_z": 1.52,
+      "composite": 0.637
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-01 19:33",
-      "trigger": "schedule",
-      "inst": "2026-10-01",
-      "fut": "2026-10-01",
-      "tx": "2026-10-01",
-      "nq": "2026-10-01"
-    },
     {
       "at": "2026-10-01 23:35",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-11",
       "tx": "2026-12-11",
       "nq": "2026-12-11"
+    },
+    {
+      "at": "2026-12-12 09:46",
+      "trigger": "schedule",
+      "inst": "2026-12-11",
+      "fut": "2026-12-11",
+      "tx": "2026-12-11",
+      "nq": "2026-12-11"
     }
   ],
   "daily_summary": [
@@ -6042,7 +6042,7 @@
     {
       "date": "2026-12-12",
       "first_same_day_inst_at": null,
-      "n_runs": 2,
+      "n_runs": 3,
       "latency_min": null,
       "stale": false,
       "is_trading_day": false
@@ -6080,7 +6080,7 @@
   },
   "index_ytd": {
     "year": 2026,
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "otc": {
       "high": 459.56,
       "year": 2026
@@ -6092,5 +6092,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-11T21:53:15Z"
+  "updated_at": "2026-12-12T01:46:37Z"
 }
