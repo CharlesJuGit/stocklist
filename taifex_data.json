@@ -4,9 +4,9 @@
     "txF": -91932,
     "txT": 97075,
     "txD": -2235,
-    "mtxF": 3021,
-    "mtxT": -56,
-    "mtxD": 855,
+    "mtxF": 0,
+    "mtxT": 0,
+    "mtxD": 0,
     "tmxF": 10667,
     "tmxT": 0,
     "tmxD": -44192
@@ -1216,18 +1216,18 @@
     {
       "date": "2026-12-14",
       "txF": -91932,
-      "mtxF": 3021,
+      "mtxF": 0,
       "bp": 19306,
       "sp": 17427,
       "sp_amt": 4047651,
       "bc": 38538,
       "sc": 23335,
-      "fut_net": -91177,
+      "fut_net": -91932,
       "opt_net": 1879,
-      "pressure": 91177,
+      "pressure": 91932,
       "tdays": 2,
-      "ratio": 45588,
-      "retail_total": 2885,
+      "ratio": 45966,
+      "retail_total": 6705,
       "opt_strategy": "偏多",
       "foreign": 249.1,
       "trust": -20.8,
@@ -1371,8 +1371,8 @@
       "yesterday": {
         "date": "2026-12-14",
         "high": 27000,
-        "low": 26336,
-        "range": 664
+        "low": 26179,
+        "range": 821
       },
       "avg20": 873,
       "category": "中",
@@ -1494,8 +1494,8 @@
         {
           "date": "2026-12-14",
           "high": 27000,
-          "low": 26336,
-          "range": 664
+          "low": 26179,
+          "range": 821
         }
       ]
     }
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-14",
-      "oil_z": -0.4292,
+      "oil_z": -0.4506,
       "yield_z": 0.8423,
-      "sp_z": -0.7165,
+      "sp_z": -0.7849,
       "hormuz_z": 1.52,
-      "composite": 0.6624
+      "composite": 0.6742
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-02 18:28",
-      "trigger": "schedule",
-      "inst": "2026-10-02",
-      "fut": "2026-10-02",
-      "tx": "2026-10-02",
-      "nq": "2026-10-02"
-    },
     {
       "at": "2026-10-02 19:02",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-14",
       "tx": "2026-12-14",
       "nq": "2026-12-14"
+    },
+    {
+      "at": "2026-12-15 06:21",
+      "trigger": "schedule",
+      "inst": "2026-12-14",
+      "fut": "2026-12-14",
+      "tx": "2026-12-14",
+      "nq": "2026-12-14"
     }
   ],
   "daily_summary": [
@@ -6050,7 +6050,7 @@
     {
       "date": "2026-12-15",
       "first_same_day_inst_at": null,
-      "n_runs": 1,
+      "n_runs": 2,
       "latency_min": null,
       "stale": false,
       "is_trading_day": true
@@ -6100,5 +6100,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-14T20:45:10Z"
+  "updated_at": "2026-12-14T22:21:41Z"
 }
