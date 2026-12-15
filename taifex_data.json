@@ -7,9 +7,9 @@
     "mtxF": 774,
     "mtxT": -64,
     "mtxD": 414,
-    "tmxF": 7867,
+    "tmxF": 0,
     "tmxT": 0,
-    "tmxD": -55648
+    "tmxD": 0
   },
   "options": {
     "bc": 48155,
@@ -1227,7 +1227,7 @@
       "pressure": 93236,
       "tdays": 1,
       "ratio": 93236,
-      "retail_total": 8432,
+      "retail_total": -1124,
       "opt_strategy": "偏多",
       "foreign": -89.8,
       "trust": -214.0,
@@ -1677,9 +1677,9 @@
     },
     {
       "date": "2026-12-15",
-      "twse": 6225,
+      "twse": 6280,
       "tpex": 1245,
-      "total": 7470
+      "total": 7525
     }
   ],
   "market_breadth": [
@@ -1820,8 +1820,8 @@
       "date": "2026-12-15",
       "twse_up": 199,
       "twse_down": 797,
-      "tpex_up": 280,
-      "tpex_down": 512
+      "tpex_up": 207,
+      "tpex_down": 601
     }
   ],
   "margin_ratio": [
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-15",
-      "oil_z": -0.4199,
+      "oil_z": -0.4661,
       "yield_z": 0.8423,
       "sp_z": -0.7849,
       "hormuz_z": 1.52,
-      "composite": 0.6818
+      "composite": 0.6703
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-03 00:16",
-      "trigger": "schedule",
-      "inst": "2026-10-02",
-      "fut": "2026-10-02",
-      "tx": "2026-10-02",
-      "nq": "2026-10-02"
-    },
     {
       "at": "2026-10-03 01:52",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-15",
       "tx": "2026-12-15",
       "nq": "2026-12-15"
+    },
+    {
+      "at": "2026-12-15 18:06",
+      "trigger": "schedule",
+      "inst": "2026-12-15",
+      "fut": "2026-12-15",
+      "tx": "2026-12-15",
+      "nq": "2026-12-15"
     }
   ],
   "daily_summary": [
@@ -6050,7 +6050,7 @@
     {
       "date": "2026-12-15",
       "first_same_day_inst_at": "15:41",
-      "n_runs": 6,
+      "n_runs": 7,
       "latency_min": 12,
       "stale": false,
       "is_trading_day": true
@@ -6100,5 +6100,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-15T07:42:13Z"
+  "updated_at": "2026-12-15T10:08:36Z"
 }
