@@ -21,9 +21,9 @@
   "institute": {
     "date": "20261215",
     "foreign": -89.8,
-    "trust": -214.0,
+    "trust": -198.7,
     "dealer": 5.3,
-    "total": -298.5
+    "total": -283.2
   },
   "settlement_date": "2026-12-16",
   "recent_settlement_dates": [
@@ -1230,7 +1230,7 @@
       "retail_total": 8432,
       "opt_strategy": "偏多",
       "foreign": -89.8,
-      "trust": -214.0,
+      "trust": -198.7,
       "dealer": 5.3
     }
   ],
@@ -1369,20 +1369,14 @@
     },
     "nq": {
       "yesterday": {
-        "date": "2026-12-15",
-        "high": 26579,
-        "low": 26185,
-        "range": 394
+        "date": "2026-12-16",
+        "high": 26138,
+        "low": 25915,
+        "range": 223
       },
-      "avg20": 862,
-      "category": "小",
+      "avg20": 850,
+      "category": "低",
       "history": [
-        {
-          "date": "2026-11-18",
-          "high": 27916,
-          "low": 27234,
-          "range": 682
-        },
         {
           "date": "2026-11-19",
           "high": 28143,
@@ -1494,8 +1488,14 @@
         {
           "date": "2026-12-15",
           "high": 26579,
-          "low": 26185,
-          "range": 394
+          "low": 26001,
+          "range": 578
+        },
+        {
+          "date": "2026-12-16",
+          "high": 26138,
+          "low": 25915,
+          "range": 223
         }
       ]
     }
@@ -1684,13 +1684,6 @@
   ],
   "market_breadth": [
     {
-      "date": "2026-11-19",
-      "twse_up": 67,
-      "twse_down": 993,
-      "tpex_up": 51,
-      "tpex_down": 807
-    },
-    {
       "date": "2026-11-20",
       "twse_up": 16,
       "twse_down": 1058,
@@ -1822,14 +1815,16 @@
       "twse_down": 797,
       "tpex_up": 207,
       "tpex_down": 601
+    },
+    {
+      "date": "2026-12-16",
+      "twse_up": null,
+      "twse_down": null,
+      "tpex_up": 207,
+      "tpex_down": 601
     }
   ],
   "margin_ratio": [
-    {
-      "date": "2026-11-17",
-      "twse": 153.72,
-      "tpex": 146.68
-    },
     {
       "date": "2026-11-18",
       "twse": 156.22,
@@ -1924,17 +1919,14 @@
       "date": "2026-12-14",
       "twse": 149.52,
       "tpex": 144.72
+    },
+    {
+      "date": "2026-12-15",
+      "twse": 146.62,
+      "tpex": 134.84
     }
   ],
   "geo_stress_history": [
-    {
-      "date": "2026-11-19",
-      "oil_z": 0.0622,
-      "yield_z": 1.5487,
-      "sp_z": -0.1926,
-      "hormuz_z": 1.56,
-      "composite": 0.8409
-    },
     {
       "date": "2026-11-20",
       "oil_z": 0.108,
@@ -2086,6 +2078,14 @@
       "sp_z": -0.7849,
       "hormuz_z": 1.52,
       "composite": 0.6613
+    },
+    {
+      "date": "2026-12-16",
+      "oil_z": -0.5413,
+      "yield_z": 0.7824,
+      "sp_z": -1.0306,
+      "hormuz_z": 1.52,
+      "composite": 0.6979
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-03 02:28",
-      "trigger": "schedule",
-      "inst": "2026-10-02",
-      "fut": "2026-10-02",
-      "tx": "2026-10-02",
-      "nq": "2026-10-02"
-    },
     {
       "at": "2026-10-05 19:24",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-15",
       "tx": "2026-12-15",
       "nq": "2026-12-15"
+    },
+    {
+      "at": "2026-12-16 08:16",
+      "trigger": "schedule",
+      "inst": "2026-12-15",
+      "fut": "2026-12-15",
+      "tx": "2026-12-15",
+      "nq": "2026-12-16"
     }
   ],
   "daily_summary": [
@@ -6054,11 +6054,19 @@
       "latency_min": 12,
       "stale": false,
       "is_trading_day": true
+    },
+    {
+      "date": "2026-12-16",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false,
+      "is_trading_day": true
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-12-15",
+    "fetched": "2026-12-16",
     "list": [
       {
         "sym": "TSM",
@@ -6077,28 +6085,32 @@
         "next": "2027-01-27"
       },
       {
-        "sym": "AAPL",
-        "next": "2027-01-28"
-      },
-      {
         "sym": "GOOGL",
         "next": "2027-02-03"
+      },
+      {
+        "sym": "AAPL",
+        "next": "2027-02-04"
+      },
+      {
+        "sym": "AMZN",
+        "next": "2027-02-04"
       }
     ]
   },
   "index_ytd": {
     "year": 2026,
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "otc": {
       "high": 459.56,
       "year": 2026
     },
     "mxf": {
       "high": 50265,
-      "last": 36640,
-      "date": "2026-12-15",
+      "last": 35851,
+      "date": "2026-12-16",
       "year": 2026
     }
   },
-  "updated_at": "2026-12-15T16:07:56Z"
+  "updated_at": "2026-12-16T00:18:12Z"
 }
