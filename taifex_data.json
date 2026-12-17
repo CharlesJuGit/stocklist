@@ -4,12 +4,12 @@
     "txF": -101935,
     "txT": 99776,
     "txD": -1155,
-    "mtxF": 373,
-    "mtxT": -36,
-    "mtxD": -5204,
-    "tmxF": 0,
+    "mtxF": 0,
+    "mtxT": 0,
+    "mtxD": 0,
+    "tmxF": 11053,
     "tmxT": 0,
-    "tmxD": 0
+    "tmxD": -20424
   },
   "options": {
     "bc": 34991,
@@ -1216,18 +1216,18 @@
     {
       "date": "2026-12-17",
       "txF": -101935,
-      "mtxF": 373,
+      "mtxF": 0,
       "bp": 13390,
       "sp": 14779,
       "sp_amt": 433433,
       "bc": 34991,
       "sc": 19814,
-      "fut_net": -101842,
+      "fut_net": -101935,
       "opt_net": -1389,
-      "pressure": 101842,
+      "pressure": 101935,
       "tdays": 23,
-      "ratio": 4428,
-      "retail_total": 4867,
+      "ratio": 4432,
+      "retail_total": 1874,
       "opt_strategy": "偏多",
       "foreign": -96.2,
       "trust": 195.1,
@@ -1370,9 +1370,9 @@
     "nq": {
       "yesterday": {
         "date": "2026-12-17",
-        "high": 27484,
+        "high": 27574,
         "low": 26500,
-        "range": 984
+        "range": 1074
       },
       "avg20": 858,
       "category": "大",
@@ -1493,9 +1493,9 @@
         },
         {
           "date": "2026-12-17",
-          "high": 27484,
+          "high": 27574,
           "low": 26500,
-          "range": 984
+          "range": 1074
         }
       ]
     }
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-17",
-      "oil_z": -0.2247,
-      "yield_z": 1.1505,
-      "sp_z": -0.3297,
+      "oil_z": -0.2401,
+      "yield_z": 1.1675,
+      "sp_z": -0.2774,
       "hormuz_z": 1.52,
-      "composite": 0.6939
+      "composite": 0.6812
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-08 02:57",
-      "trigger": "schedule",
-      "inst": "2026-10-07",
-      "fut": "2026-10-07",
-      "tx": "2026-10-07",
-      "nq": "2026-10-07"
-    },
     {
       "at": "2026-10-08 03:23",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-17",
       "tx": "2026-12-17",
       "nq": "2026-12-17"
+    },
+    {
+      "at": "2026-12-18 01:56",
+      "trigger": "schedule",
+      "inst": "2026-12-17",
+      "fut": "2026-12-17",
+      "tx": "2026-12-17",
+      "nq": "2026-12-17"
     }
   ],
   "daily_summary": [
@@ -6074,7 +6074,7 @@
     {
       "date": "2026-12-18",
       "first_same_day_inst_at": null,
-      "n_runs": 1,
+      "n_runs": 2,
       "latency_min": null,
       "stale": false,
       "is_trading_day": true
@@ -6128,5 +6128,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-17T16:37:29Z"
+  "updated_at": "2026-12-17T17:56:45Z"
 }
