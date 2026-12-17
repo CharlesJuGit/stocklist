@@ -7,9 +7,9 @@
     "mtxF": 373,
     "mtxT": -36,
     "mtxD": -5204,
-    "tmxF": 11053,
+    "tmxF": 0,
     "tmxT": 0,
-    "tmxD": -20424
+    "tmxD": 0
   },
   "options": {
     "bc": 34991,
@@ -1227,7 +1227,7 @@
       "pressure": 101842,
       "tdays": 23,
       "ratio": 4428,
-      "retail_total": 6741,
+      "retail_total": 4867,
       "opt_strategy": "偏多",
       "foreign": -96.2,
       "trust": 195.1,
@@ -1370,9 +1370,9 @@
     "nq": {
       "yesterday": {
         "date": "2026-12-17",
-        "high": 27396,
+        "high": 27484,
         "low": 26500,
-        "range": 896
+        "range": 984
       },
       "avg20": 858,
       "category": "大",
@@ -1493,9 +1493,9 @@
         },
         {
           "date": "2026-12-17",
-          "high": 27396,
+          "high": 27484,
           "low": 26500,
-          "range": 896
+          "range": 984
         }
       ]
     }
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-17",
-      "oil_z": -0.2415,
-      "yield_z": 1.1106,
-      "sp_z": -0.3779,
+      "oil_z": -0.2247,
+      "yield_z": 1.1505,
+      "sp_z": -0.3297,
       "hormuz_z": 1.52,
-      "composite": 0.6917
+      "composite": 0.6939
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-08 01:25",
-      "trigger": "schedule",
-      "inst": "2026-10-07",
-      "fut": "2026-10-07",
-      "tx": "2026-10-07",
-      "nq": "2026-10-07"
-    },
     {
       "at": "2026-10-08 02:57",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-17",
       "tx": "2026-12-17",
       "nq": "2026-12-17"
+    },
+    {
+      "at": "2026-12-18 00:37",
+      "trigger": "schedule",
+      "inst": "2026-12-17",
+      "fut": "2026-12-17",
+      "tx": "2026-12-17",
+      "nq": "2026-12-17"
     }
   ],
   "daily_summary": [
@@ -6070,11 +6070,19 @@
       "latency_min": 206,
       "stale": false,
       "is_trading_day": true
+    },
+    {
+      "date": "2026-12-18",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false,
+      "is_trading_day": true
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-12-17",
+    "fetched": "2026-12-18",
     "list": [
       {
         "sym": "TSM",
@@ -6120,5 +6128,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-17T15:51:36Z"
+  "updated_at": "2026-12-17T16:37:29Z"
 }
