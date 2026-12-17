@@ -1,31 +1,31 @@
 {
-  "date": "20261216",
+  "date": "20261217",
   "futures": {
-    "txF": -99571,
-    "txT": 94826,
-    "txD": 120,
-    "mtxF": 141,
-    "mtxT": -57,
-    "mtxD": -4248,
-    "tmxF": 2962,
+    "txF": -101935,
+    "txT": 99776,
+    "txD": -1155,
+    "mtxF": 373,
+    "mtxT": -36,
+    "mtxD": -5204,
+    "tmxF": 11053,
     "tmxT": 0,
-    "tmxD": -20702
+    "tmxD": -20424
   },
   "options": {
-    "bc": 28022,
-    "sc": 14523,
-    "bp": 6314,
-    "sp": 7382,
-    "sp_amt": 600625
+    "bc": 34991,
+    "sc": 19814,
+    "bp": 13390,
+    "sp": 14779,
+    "sp_amt": 433433
   },
   "institute": {
-    "date": "20261216",
-    "foreign": 0.6,
-    "trust": 11.8,
-    "dealer": 33.7,
-    "total": 46.1
+    "date": "20261217",
+    "foreign": -96.2,
+    "trust": 168.8,
+    "dealer": 56.9,
+    "total": 129.5
   },
-  "settlement_date": "2026-12-16",
+  "settlement_date": "2027-01-20",
   "recent_settlement_dates": [
     "2026-09-16",
     "2026-10-21",
@@ -33,26 +33,6 @@
     "2026-12-16"
   ],
   "settlement_history": [
-    {
-      "date": "2026-09-17",
-      "txF": -78674,
-      "mtxF": -943,
-      "bp": 7052,
-      "sp": 4380,
-      "sp_amt": 92477,
-      "bc": 8674,
-      "sc": 10782,
-      "fut_net": -78910,
-      "opt_net": 2672,
-      "pressure": 78910,
-      "tdays": 21,
-      "ratio": 3758,
-      "retail_total": 9724,
-      "opt_strategy": "看空",
-      "foreign": 121.9,
-      "trust": 117.0,
-      "dealer": 15.8
-    },
     {
       "date": "2026-09-18",
       "txF": -76110,
@@ -1232,25 +1212,39 @@
       "foreign": 0.6,
       "trust": 11.8,
       "dealer": 33.7
+    },
+    {
+      "date": "2026-12-17",
+      "txF": -101935,
+      "mtxF": 373,
+      "bp": 13390,
+      "sp": 14779,
+      "sp_amt": 433433,
+      "bc": 34991,
+      "sc": 19814,
+      "fut_net": -101842,
+      "opt_net": -1389,
+      "pressure": 101842,
+      "tdays": 23,
+      "ratio": 4428,
+      "retail_total": 6741,
+      "opt_strategy": "偏多",
+      "foreign": -96.2,
+      "trust": 168.8,
+      "dealer": 56.9
     }
   ],
   "volatility": {
     "tx": {
       "yesterday": {
-        "date": "2026-12-16",
-        "high": 37080,
-        "low": 34982,
-        "range": 2098
+        "date": "2026-12-17",
+        "high": 38575,
+        "low": 36779,
+        "range": 1796
       },
-      "avg20": 2295,
+      "avg20": 2297,
       "category": "中",
       "history": [
-        {
-          "date": "2026-11-19",
-          "high": 40689,
-          "low": 38386,
-          "range": 2303
-        },
         {
           "date": "2026-11-20",
           "high": 39765,
@@ -1364,18 +1358,24 @@
           "high": 37080,
           "low": 34982,
           "range": 2098
+        },
+        {
+          "date": "2026-12-17",
+          "high": 38575,
+          "low": 36779,
+          "range": 1796
         }
       ]
     },
     "nq": {
       "yesterday": {
         "date": "2026-12-17",
-        "high": 26775,
+        "high": 27054,
         "low": 26500,
-        "range": 275
+        "range": 554
       },
       "avg20": 858,
-      "category": "低",
+      "category": "小",
       "history": [
         {
           "date": "2026-11-20",
@@ -1493,20 +1493,14 @@
         },
         {
           "date": "2026-12-17",
-          "high": 26775,
+          "high": 27054,
           "low": 26500,
-          "range": 275
+          "range": 554
         }
       ]
     }
   },
   "market_volume": [
-    {
-      "date": "2026-11-05",
-      "twse": 9870,
-      "tpex": 1785,
-      "total": 11655
-    },
     {
       "date": "2026-11-06",
       "twse": 13210,
@@ -1680,16 +1674,15 @@
       "twse": 8955,
       "tpex": 1658,
       "total": 10613
+    },
+    {
+      "date": "2026-12-17",
+      "twse": 7648,
+      "tpex": 1338,
+      "total": 8986
     }
   ],
   "market_breadth": [
-    {
-      "date": "2026-11-20",
-      "twse_up": 16,
-      "twse_down": 1058,
-      "tpex_up": 49,
-      "tpex_down": 815
-    },
     {
       "date": "2026-11-23",
       "twse_up": 652,
@@ -1822,6 +1815,13 @@
       "twse_down": 281,
       "tpex_up": 568,
       "tpex_down": 241
+    },
+    {
+      "date": "2026-12-17",
+      "twse_up": 841,
+      "twse_down": 189,
+      "tpex_up": 703,
+      "tpex_down": 119
     }
   ],
   "margin_ratio": [
@@ -1927,14 +1927,6 @@
     }
   ],
   "geo_stress_history": [
-    {
-      "date": "2026-11-20",
-      "oil_z": 0.108,
-      "yield_z": 1.1402,
-      "sp_z": -0.8807,
-      "hormuz_z": 1.56,
-      "composite": 0.9222
-    },
     {
       "date": "2026-11-23",
       "oil_z": -0.137,
@@ -2086,33 +2078,30 @@
       "sp_z": -0.8181,
       "hormuz_z": 1.52,
       "composite": 0.7286
+    },
+    {
+      "date": "2026-12-17",
+      "oil_z": -0.3291,
+      "yield_z": 0.9356,
+      "sp_z": -0.8181,
+      "hormuz_z": 1.52,
+      "composite": 0.7361
     }
   ],
   "basis": {
-    "date": "2026/12/16",
-    "spot": 36867,
+    "date": "2026/12/17",
+    "spot": 38267,
     "curve": [
       {
-        "label": "12月",
-        "basis": -41
-      },
-      {
         "label": "27/01",
-        "basis": 48
+        "basis": 262
       },
       {
         "label": "27/02",
-        "basis": 180
+        "basis": 422
       }
     ],
     "history": [
-      {
-        "date": "2026/11/19",
-        "spot": 38427,
-        "near": 222,
-        "next": 345,
-        "quarter": null
-      },
       {
         "date": "2026/11/20",
         "spot": 36033,
@@ -2245,18 +2234,17 @@
         "near": 48,
         "next": 180,
         "quarter": null
+      },
+      {
+        "date": "2026/12/17",
+        "spot": 38267,
+        "near": 262,
+        "next": 422,
+        "quarter": null
       }
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-07 19:01",
-      "trigger": "schedule",
-      "inst": "2026-10-07",
-      "fut": "2026-10-07",
-      "tx": "2026-10-07",
-      "nq": "2026-10-07"
-    },
     {
       "at": "2026-10-07 19:42",
       "trigger": "schedule",
@@ -5448,6 +5436,14 @@
       "fut": "2026-12-16",
       "tx": "2026-12-16",
       "nq": "2026-12-16"
+    },
+    {
+      "at": "2026-12-17 18:55",
+      "trigger": "schedule",
+      "inst": "2026-12-17",
+      "fut": "2026-12-17",
+      "tx": "2026-12-17",
+      "nq": "2026-12-17"
     }
   ],
   "daily_summary": [
@@ -6069,9 +6065,9 @@
     },
     {
       "date": "2026-12-17",
-      "first_same_day_inst_at": null,
-      "n_runs": 6,
-      "latency_min": null,
+      "first_same_day_inst_at": "18:55",
+      "n_runs": 7,
+      "latency_min": 206,
       "stale": false,
       "is_trading_day": true
     }
@@ -6112,17 +6108,17 @@
   },
   "index_ytd": {
     "year": 2026,
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "otc": {
       "high": 459.56,
       "year": 2026
     },
     "mxf": {
       "high": 50265,
-      "last": 35851,
-      "date": "2026-12-16",
+      "last": 37830,
+      "date": "2026-12-17",
       "year": 2026
     }
   },
-  "updated_at": "2026-12-17T02:39:04Z"
+  "updated_at": "2026-12-17T10:56:04Z"
 }
