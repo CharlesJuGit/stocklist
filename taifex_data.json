@@ -7,9 +7,9 @@
     "mtxF": 373,
     "mtxT": -36,
     "mtxD": -5204,
-    "tmxF": 0,
+    "tmxF": 11053,
     "tmxT": 0,
-    "tmxD": 0
+    "tmxD": -20424
   },
   "options": {
     "bc": 34991,
@@ -1227,7 +1227,7 @@
       "pressure": 101842,
       "tdays": 23,
       "ratio": 4428,
-      "retail_total": 4867,
+      "retail_total": 6741,
       "opt_strategy": "偏多",
       "foreign": -96.2,
       "trust": 195.1,
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-17",
-      "oil_z": -0.2485,
-      "yield_z": 1.1618,
-      "sp_z": -0.4076,
+      "oil_z": -0.2415,
+      "yield_z": 1.1106,
+      "sp_z": -0.3779,
       "hormuz_z": 1.52,
-      "composite": 0.7102
+      "composite": 0.6917
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-08 00:32",
-      "trigger": "schedule",
-      "inst": "2026-10-07",
-      "fut": "2026-10-07",
-      "tx": "2026-10-07",
-      "nq": "2026-10-07"
-    },
     {
       "at": "2026-10-08 01:25",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-17",
       "tx": "2026-12-17",
       "nq": "2026-12-17"
+    },
+    {
+      "at": "2026-12-17 23:50",
+      "trigger": "schedule",
+      "inst": "2026-12-17",
+      "fut": "2026-12-17",
+      "tx": "2026-12-17",
+      "nq": "2026-12-17"
     }
   ],
   "daily_summary": [
@@ -6066,7 +6066,7 @@
     {
       "date": "2026-12-17",
       "first_same_day_inst_at": "18:55",
-      "n_runs": 10,
+      "n_runs": 11,
       "latency_min": 206,
       "stale": false,
       "is_trading_day": true
@@ -6120,5 +6120,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-17T15:23:34Z"
+  "updated_at": "2026-12-17T15:51:36Z"
 }
