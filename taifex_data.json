@@ -4,9 +4,9 @@
     "txF": -104631,
     "txT": 100549,
     "txD": -2171,
-    "mtxF": 0,
-    "mtxT": 0,
-    "mtxD": 0,
+    "mtxF": 936,
+    "mtxT": -34,
+    "mtxD": -6479,
     "tmxF": 3570,
     "tmxT": 0,
     "tmxD": -23644
@@ -1216,18 +1216,18 @@
     {
       "date": "2026-12-18",
       "txF": -104631,
-      "mtxF": 0,
+      "mtxF": 936,
       "bp": 11259,
       "sp": 13252,
       "sp_amt": 444331,
       "bc": 31145,
       "sc": 15042,
-      "fut_net": -104631,
+      "fut_net": -104397,
       "opt_net": -1993,
-      "pressure": 104631,
+      "pressure": 104397,
       "tdays": 22,
-      "ratio": 4756,
-      "retail_total": 4015,
+      "ratio": 4745,
+      "retail_total": 9592,
       "opt_strategy": "偏多",
       "foreign": 207.7,
       "trust": -10.8,
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-18",
-      "oil_z": -0.2089,
-      "yield_z": 1.1757,
-      "sp_z": 0.0372,
+      "oil_z": -0.2167,
+      "yield_z": 1.1586,
+      "sp_z": 0.0259,
       "hormuz_z": 1.52,
-      "composite": 0.6124
+      "composite": 0.609
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-09 03:18",
-      "trigger": "schedule",
-      "inst": "2026-10-08",
-      "fut": "2026-10-08",
-      "tx": "2026-10-08",
-      "nq": "2026-10-08"
-    },
     {
       "at": "2026-10-09 19:17",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-18",
       "tx": "2026-12-18",
       "nq": "2026-12-18"
+    },
+    {
+      "at": "2026-12-19 02:09",
+      "trigger": "schedule",
+      "inst": "2026-12-18",
+      "fut": "2026-12-18",
+      "tx": "2026-12-18",
+      "nq": "2026-12-18"
     }
   ],
   "daily_summary": [
@@ -6082,7 +6082,7 @@
     {
       "date": "2026-12-19",
       "first_same_day_inst_at": null,
-      "n_runs": 2,
+      "n_runs": 3,
       "latency_min": null,
       "stale": false,
       "is_trading_day": false
@@ -6136,5 +6136,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-18T17:45:23Z"
+  "updated_at": "2026-12-18T18:11:04Z"
 }
