@@ -1087,42 +1087,77 @@ def build_vol_data(records, label):
 
 # ── 結算日與交易日計算 ─────────────────────────────────────────
 
-_holidays_cache = None
+_holidays_by_year = {}      # {年: set('YYYY-MM-DD')}——只存「成功且驗證過」的年度（P2-40：失敗不快取）
+_holidays_fail_at = {}      # {年: 失敗時間(monotonic)}——僅供節流，**不是**資料快取（見 _HOLIDAY_RETRY_SEC）
+_HOLIDAY_RETRY_SEC = 30     # 失敗後 N 秒內不重打（避免迴圈內每個日期都等 15 秒逾時）；逾時後下次呼叫會重試
 
 
-def fetch_tw_holidays():
-    """
-    從 TWSE 取得本年度休市日，回傳 set('YYYY-MM-DD')，結果快取於模組層。
+def _fetch_holiday_json(year):
+    """打 TWSE holidaySchedule 取指定年度（參數 date=YYYY0101；不帶參數會回『下一個年度』，
+    2026-11-22 實測只有 2027 年、查不到 2026——P2-40 根因）。獨立成函式供測試注入。"""
+    import ssl as _ssl
+    ctx = _ssl._create_unverified_context()
+    url = ("https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule"
+           f"?response=json&date={year}0101")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
+        return json.loads(r.read().decode("utf-8", errors="replace"))
+
+
+def fetch_tw_holidays_year(year):
+    """回傳該年度休市日 set('YYYY-MM-DD')；**失敗回 None（不是空集合）**，且不快取失敗。
     清單中「開始交易日／最後交易日」為說明性條目（當天有開市），須排除。
-    失敗時回傳空集合（結算日計算退回僅排除週末）。
-    """
-    global _holidays_cache
-    if _holidays_cache is not None:
-        return _holidays_cache
+    🔴 驗證：回應必須非空、且每一筆日期都屬於請求的年度，否則視為失敗
+       （防端點忽略參數而回別年資料——正是現行 bug 的形狀）。"""
+    import time as _time
+    if year in _holidays_by_year:
+        return _holidays_by_year[year]
+    t = _holidays_fail_at.get(year)
+    if t is not None and _time.monotonic() - t < _HOLIDAY_RETRY_SEC:
+        return None
     try:
-        import ssl as _ssl
-        ctx = _ssl._create_unverified_context()
-        url = "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
-            d = json.loads(r.read().decode("utf-8", errors="replace"))
+        d = _fetch_holiday_json(year)
+        rows = d.get("data", [])
+        if not rows:
+            raise ValueError("回應無 data")
         days = set()
-        for row in d.get("data", []):
+        for row in rows:
             date_str, name = row[0], row[1]
+            if not str(date_str).startswith(f"{year}-"):
+                raise ValueError(f"回應含非 {year} 年日期 {date_str}（端點可能忽略年份參數）")
             if "開始交易" in name or "最後交易" in name:
                 continue
             days.add(date_str)
-        _holidays_cache = days
-        print(f"TW holidays loaded: {len(days)} days")
+        _holidays_by_year[year] = days
+        _holidays_fail_at.pop(year, None)
+        print(f"TW holidays {year} loaded: {len(days)} days")
+        return days
     except Exception as e:
-        print(f"TW holidays fetch fail: {e}（退回僅週末判斷）")
-        _holidays_cache = set()
-    return _holidays_cache
+        _holidays_fail_at[year] = _time.monotonic()
+        print(f"TW holidays {year} fetch fail: {e}（該年視為『日曆未知』，不當作無休市日）")
+        return None
 
 
 def is_trading_day(d):
-    """週一～週五且非台股休市日"""
-    return d.weekday() < 5 and d.strftime("%Y-%m-%d") not in fetch_tw_holidays()
+    """三態（P2-40）：
+      False＝週末，或該年休市日清單內（事先公告的休市）
+      True ＝週一～五、該年日曆已載入、且不在休市清單內（⚠ 只代表「公告為開市日」，不保證實際開盤；
+              颱風等臨時停市不在日曆內，見 fut 同步落後守門／P2-40 第二階段回填）
+      None ＝該年日曆載入失敗／不涵蓋（未知，**不得當成交易日也不得當成休市日**）
+    呼叫端須自行決定 None 的處置：`compute_stale` 視為不報；結算日／交易日計數退回僅週末判斷（見 _td_or_weekday）。"""
+    if d.weekday() >= 5:
+        return False
+    days = fetch_tw_holidays_year(d.year)
+    if days is None:
+        return None
+    return d.strftime("%Y-%m-%d") not in days
+
+
+def _td_or_weekday(d):
+    """結算日／交易日計數用：日曆未知（None）時退回僅週末判斷（與修前「失敗＝空集合」行為一致，
+    但**不快取**這個失敗，下次會重試）。"""
+    r = is_trading_day(d)
+    return (d.weekday() < 5) if r is None else r
 
 
 # ── P2-16：每日更新延遲摘要 ＋ stale 旗標（純函式，供 main() 呼叫與獨立測試）──
@@ -1145,7 +1180,7 @@ def compute_stale(now_tw, inst_date_iso: str, fut_date_iso: str = None) -> bool:
     修法：若**期貨（fut）也同步落後**，代表當天市場很可能根本沒開盤，不是「三大法人特別慢」，
     此時不算 stale（`fut_date_iso` 省略/None 時維持舊行為，向後相容既有呼叫端）。"""
     today = now_tw.date()
-    if not is_trading_day(today):
+    if is_trading_day(today) is not True:   # False（休市）或 None（日曆未知）一律不報——寧漏報不誤報（P2-40）
         return False
     if now_tw.hour < STALE_HOUR:
         return False
@@ -1187,7 +1222,7 @@ def update_daily_summary(daily_summary: list, now_tw, inst_date_iso: str, stale:
     if row is None:
         row = {"date": today_iso, "first_same_day_inst_at": None, "n_runs": 0,
                "latency_min": None, "stale": False,
-               "is_trading_day": bool(is_trading_day(now_tw.date()))}
+               "is_trading_day": is_trading_day(now_tw.date())}   # 三態：True／False／None（日曆未知，隔天回填）
         daily_summary.append(row)
     row["n_runs"] = row.get("n_runs", 0) + 1
     if row.get("first_same_day_inst_at") is None and inst_date_iso == today_iso:
@@ -1221,7 +1256,7 @@ def get_settlement_date(ref_date=None):
             wednesdays.append(candidate)
     settlement = wednesdays[2] if len(wednesdays) >= 3 else wednesdays[-1]
     # 結算日遇休市（國定假日）順延至次一營業日
-    while not is_trading_day(settlement):
+    while not _td_or_weekday(settlement):
         settlement += timedelta(days=1)
     # 若今天已過結算日，取下月
     if d > settlement:
@@ -1255,7 +1290,7 @@ def count_trading_days(from_date, to_date):
     count = 0
     d = from_date
     while d <= to_date:
-        if is_trading_day(d):
+        if _td_or_weekday(d):
             count += 1
         d += _td(days=1)
     return count
