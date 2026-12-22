@@ -1371,11 +1371,11 @@
       "yesterday": {
         "date": "2026-12-22",
         "high": 28278,
-        "low": 27810,
-        "range": 468
+        "low": 27666,
+        "range": 612
       },
       "avg20": 744,
-      "category": "小",
+      "category": "中",
       "history": [
         {
           "date": "2026-11-25",
@@ -1494,8 +1494,8 @@
         {
           "date": "2026-12-22",
           "high": 28278,
-          "low": 27810,
-          "range": 468
+          "low": 27666,
+          "range": 612
         }
       ]
     }
@@ -1826,11 +1826,6 @@
   ],
   "margin_ratio": [
     {
-      "date": "2026-11-24",
-      "twse": 162.07,
-      "tpex": 150.94
-    },
-    {
       "date": "2026-11-25",
       "twse": 151.61,
       "tpex": 140.6
@@ -1924,6 +1919,11 @@
       "date": "2026-12-21",
       "twse": 162.55,
       "tpex": 156.92
+    },
+    {
+      "date": "2026-12-22",
+      "twse": 158.98,
+      "tpex": null
     }
   ],
   "geo_stress_history": [
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-22",
-      "oil_z": -0.0982,
-      "yield_z": 1.2343,
-      "sp_z": 0.1746,
+      "oil_z": 0.0087,
+      "yield_z": 1.2623,
+      "sp_z": 0.0516,
       "hormuz_z": 1.52,
-      "composite": 0.6204
+      "composite": 0.6848
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-13 02:07",
-      "trigger": "schedule",
-      "inst": "2026-10-12",
-      "fut": "2026-10-12",
-      "tx": "2026-10-12",
-      "nq": "2026-10-12"
-    },
     {
       "at": "2026-10-13 02:12",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-22",
       "tx": "2026-12-22",
       "nq": "2026-12-22"
+    },
+    {
+      "at": "2026-12-23 00:03",
+      "trigger": "schedule",
+      "inst": "2026-12-22",
+      "fut": "2026-12-22",
+      "tx": "2026-12-22",
+      "nq": "2026-12-22"
     }
   ],
   "daily_summary": [
@@ -6102,11 +6102,19 @@
       "latency_min": 239,
       "stale": false,
       "is_trading_day": true
+    },
+    {
+      "date": "2026-12-23",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false,
+      "is_trading_day": true
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-12-22",
+    "fetched": "2026-12-23",
     "list": [
       {
         "sym": "TSM",
@@ -6152,5 +6160,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-22T12:35:36Z"
+  "updated_at": "2026-12-22T16:04:03Z"
 }
