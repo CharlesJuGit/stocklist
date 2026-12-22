@@ -1923,7 +1923,7 @@
     {
       "date": "2026-12-22",
       "twse": 158.98,
-      "tpex": null
+      "tpex": 154.84
     }
   ],
   "geo_stress_history": [
@@ -2081,11 +2081,11 @@
     },
     {
       "date": "2026-12-22",
-      "oil_z": 0.0087,
-      "yield_z": 1.2623,
-      "sp_z": 0.0516,
+      "oil_z": 0.0015,
+      "yield_z": 1.2453,
+      "sp_z": 0.0453,
       "hormuz_z": 1.52,
-      "composite": 0.6848
+      "composite": 0.6804
     }
   ],
   "basis": {
@@ -2245,14 +2245,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-13 02:12",
-      "trigger": "schedule",
-      "inst": "2026-10-12",
-      "fut": "2026-10-12",
-      "tx": "2026-10-12",
-      "nq": "2026-10-12"
-    },
     {
       "at": "2026-10-13 03:05",
       "trigger": "schedule",
@@ -5444,6 +5436,14 @@
       "fut": "2026-12-22",
       "tx": "2026-12-22",
       "nq": "2026-12-22"
+    },
+    {
+      "at": "2026-12-23 00:09",
+      "trigger": "schedule",
+      "inst": "2026-12-22",
+      "fut": "2026-12-22",
+      "tx": "2026-12-22",
+      "nq": "2026-12-22"
     }
   ],
   "daily_summary": [
@@ -6106,7 +6106,7 @@
     {
       "date": "2026-12-23",
       "first_same_day_inst_at": null,
-      "n_runs": 1,
+      "n_runs": 2,
       "latency_min": null,
       "stale": false,
       "is_trading_day": true
@@ -6160,5 +6160,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-22T16:04:03Z"
+  "updated_at": "2026-12-22T16:09:57Z"
 }
