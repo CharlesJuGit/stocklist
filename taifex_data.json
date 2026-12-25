@@ -2245,14 +2245,6 @@
   },
   "update_log": [
     {
-      "at": "2026-10-15 22:12",
-      "trigger": "schedule",
-      "inst": "2026-10-15",
-      "fut": "2026-10-15",
-      "tx": "2026-10-15",
-      "nq": "2026-10-15"
-    },
-    {
       "at": "2026-10-15 23:01",
       "trigger": "schedule",
       "inst": "2026-10-15",
@@ -5443,6 +5435,14 @@
       "fut": "2026-12-24",
       "tx": "2026-12-24",
       "nq": "2026-12-24"
+    },
+    {
+      "at": "2026-12-26 00:38",
+      "trigger": "schedule",
+      "inst": "2026-12-24",
+      "fut": "2026-12-24",
+      "tx": "2026-12-24",
+      "nq": "2026-12-24"
     }
   ],
   "daily_summary": [
@@ -6125,11 +6125,19 @@
       "latency_min": null,
       "stale": false,
       "is_trading_day": false
+    },
+    {
+      "date": "2026-12-26",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false,
+      "is_trading_day": false
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "list": [
       {
         "sym": "TSM",
@@ -6175,5 +6183,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2026-12-25T16:00:07Z"
+  "updated_at": "2026-12-25T16:38:40Z"
 }
