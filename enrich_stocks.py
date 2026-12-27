@@ -60,6 +60,21 @@ def _roc_ym(s):
         return None
 
 
+def pick_info(rows):
+    """同股多列時的市場別：有上市櫃列就排除興櫃列，再取 date 最新者（舊的興櫃紀錄會排在前面）。
+    產業名沿用第一列。"""
+    groups = {}
+    for r in rows:
+        if r.get("stock_id"):
+            groups.setdefault(r["stock_id"], []).append(r)
+    out = {}
+    for sid, g in groups.items():
+        listed = [r for r in g if r.get("type") != "emerging"] or g
+        best = max(listed, key=lambda r: str(r.get("date") or ""))
+        out[sid] = {"ind": g[0].get("industry_category"), "mkt": best.get("type")}
+    return out
+
+
 def build_info():
     """FinMind TaiwanStockInfo → {id: {ind, mkt}}"""
     tok = _finmind_token()
@@ -68,12 +83,7 @@ def build_info():
         q["token"] = tok
     try:
         data = _get("https://api.finmindtrade.com/api/v4/data?" + up.urlencode(q))["data"]
-        out = {}
-        for r in data:
-            sid = r.get("stock_id")
-            if sid and sid not in out:
-                out[sid] = {"ind": r.get("industry_category"), "mkt": r.get("type")}
-        return out
+        return pick_info(data)
     except Exception as e:
         print(f"⚠ info(FinMind) 失敗: {e}")
         return {}
@@ -179,6 +189,10 @@ def main():
                 if big_wk_fmt:
                     e["big400_w"] = big_wk_fmt
             n += 1
+
+    odd = [e["id"] for side in ("long", "short") for e in d.get(side, []) if e.get("mkt") == "emerging"]
+    if odd:
+        print(f"⚠ 清單內市場別為 emerging（請核對）：{', '.join(odd)}")
 
     json.dump(d, open(STOCKS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cov = lambda k: sum(1 for side in ("long", "short") for e in d[side] if k in e)
