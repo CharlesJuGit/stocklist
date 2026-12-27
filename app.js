@@ -1026,17 +1026,17 @@ function openBreadthModal() {
   loadTaifexJson().then(data => {
     const hist = data?.market_breadth;
     if (!hist?.length) return;
-    const rows = [...hist].reverse().map(r => `
+    showRangeModal('breadth-modal', n => `漲跌家數比 近${n}天`, hist, list => {
+    const rows = list.map(r => `
       <div class="flex justify-between py-1 border-b border-gray-700">
         <span class="text-gray-400">${r.date}</span>
         <span class="${breadthColor(r.twse_up, r.twse_down)}">${breadthRatioTxt(r.twse_up, r.twse_down)}</span>
         <span class="${breadthColor(r.tpex_up, r.tpex_down)}">${breadthRatioTxt(r.tpex_up, r.tpex_down)}</span>
       </div>`).join('');
-    document.getElementById('breadth-modal-body').innerHTML =
-      `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
+    return `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
         <span>日期</span><span>上市</span><span>上櫃</span>
       </div>` + rows;
-    document.getElementById('breadth-modal').classList.remove('hidden');
+    });
   });
 }
 document.getElementById('breadth-modal')?.addEventListener('click', function (e) {
@@ -1068,17 +1068,17 @@ function openMarginModal() {
     const hist = data?.margin_ratio;
     if (!hist?.length) return;
     const cell = v => (v != null ? v.toFixed(1) + '%' : '—');
-    const rows = [...hist].reverse().map(r => `
+    showRangeModal('margin-modal', n => `融資維持率 近${n}天`, hist, list => {
+    const rows = list.map(r => `
       <div class="flex justify-between py-1 border-b border-gray-700">
         <span class="text-gray-400">${r.date}</span>
         <span class="${marginColor(r.twse)}">${cell(r.twse)}</span>
         <span class="${marginColor(r.tpex)}">${cell(r.tpex)}</span>
       </div>`).join('');
-    document.getElementById('margin-modal-body').innerHTML =
-      `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
+    return `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
         <span>日期</span><span>上市</span><span>上櫃</span>
       </div>` + rows;
-    document.getElementById('margin-modal').classList.remove('hidden');
+    });
   });
 }
 document.getElementById('margin-modal')?.addEventListener('click', function (e) {
@@ -1137,14 +1137,15 @@ function openBasisModal() {
     const body = document.getElementById('basis-modal-body');
     if (!b || !b.history?.length) { body.innerHTML = '<div class="text-gray-400">暫無資料</div>'; }
     else {
-      const rows = [...b.history].reverse().map(r => {
+      showRangeModal('basis-modal', n => `台指期正價差 · 近${n}天`, b.history, list => {
+      const rows = list.map(r => {
         const cell = v => `<td class="px-1 py-1 text-right ${basisColor(v)}">${basisTxt(v)}</td>`;
         return `<tr class="border-b border-gray-800">
           <td class="px-1 py-1 text-gray-300">${r.date.slice(5)}</td>
           <td class="px-1 py-1 text-right text-gray-400">${r.spot.toLocaleString()}</td>
           ${cell(r.near)}${cell(r.next)}${cell(r.quarter)}</tr>`;
       }).join('');
-      body.innerHTML = `
+      return `
         <div class="text-xs text-gray-400 mb-1">期限結構（${b.date}）· 期貨收盤 − 加權指數</div>
         <div class="bg-gray-900 rounded-lg p-2 mb-3">${basisCurveSVG(b.curve)}</div>
         <table class="w-full">
@@ -1154,6 +1155,8 @@ function openBasisModal() {
             <th class="px-1 py-1 text-right">季月</th>
           </tr></thead><tbody>${rows}</tbody></table>
         <div class="text-[10px] text-gray-500 mt-2">紅=正價差(升水/偏多)、綠=逆價差；—＝該合約量薄不顯示。</div>`;
+      });
+      return;
     }
     document.getElementById('basis-modal').classList.remove('hidden');
   });
@@ -1167,7 +1170,8 @@ function openVolumeModal() {
     const hist = data?.market_volume;
     if (!hist?.length) return;
     const vcell = v => (v > 0 ? v.toLocaleString() : '—');  // 單邊缺值顯示「—」
-    const rows = [...hist].reverse().map(r => {
+    showRangeModal('volume-modal', n => `上市+上櫃 近${n}天成交量（億元）`, hist, list => {
+    const rows = list.map(r => {
       const tw = r.twse > 0, tp = r.tpex > 0;
       const tot = (tw && tp) ? (r.total?.toLocaleString() ?? '—')
         : (tw || tp) ? ((tw ? r.twse : 0) + (tp ? r.tpex : 0)).toLocaleString() : '—';
@@ -1178,19 +1182,40 @@ function openVolumeModal() {
         <span class="font-bold text-yellow-300">${tot}</span>
       </div>`;
     }).join('');
-    document.getElementById('volume-modal-body').innerHTML =
-      `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
+    return `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
         <span>日期</span><span>上市</span><span>上櫃</span><span>合計(億)</span>
       </div>` + rows;
-    document.getElementById('volume-modal').classList.remove('hidden');
+    });
   });
+}
+
+// P2-42：歷史彈窗「20天｜60天」切換（共用）。每次開啟回到 20 天；標題顯示實際列數。
+const RANGE_OPTIONS = [20, 60];
+function showRangeModal(modalId, titleOf, hist, buildHtml, titleEl) {
+  const modal = document.getElementById(modalId);
+  const body = document.getElementById(`${modalId}-body`);
+  const newestFirst = [...hist].reverse();
+  const bg = body.parentElement.classList.contains('bg-gray-800') ? 'bg-gray-800' : 'bg-gray-900';
+  const draw = days => {
+    const rows = newestFirst.slice(0, days);
+    (titleEl || modal.querySelector('h2')).textContent = titleOf(rows.length);
+    const buttons = RANGE_OPTIONS.map(n =>
+      `<button data-range="${n}" class="px-3 py-1 rounded ${n === days ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-300'}">${n}天</button>`).join('');
+    const short = rows.length < days ? `<span class="self-center text-yellow-500">目前累積 ${rows.length} 天</span>` : '';
+    body.innerHTML = `<div class="sticky top-0 ${bg} flex gap-2 pb-2 text-xs z-10">${buttons}${short}</div>` + buildHtml(rows);
+    body.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => draw(Number(b.dataset.range))));
+    body.scrollTop = 0;
+  };
+  draw(RANGE_OPTIONS[0]);
+  modal.classList.remove('hidden');
 }
 
 function openRetailModal() {
   loadTaifexJson().then(data => {
     const hist = data?.settlement_history;
     if (!hist?.length) return;
-    const rows = [...hist].reverse().slice(0, 20).map(r => {
+    showRangeModal('retail-modal', n => `散戶期貨淨部位 近${n}天`, hist, list => {
+    const rows = list.map(r => {
       const val = r.retail_total ?? '--';
       const color = (typeof val === 'number') ? (val >= 0 ? 'text-red-400' : 'text-green-400') : 'text-gray-400';
       const label = (typeof val === 'number') ? (val >= 0 ? '偏多' : '偏空') : '';
@@ -1199,11 +1224,10 @@ function openRetailModal() {
         <span class="font-bold ${color}">${typeof val === 'number' ? val.toLocaleString() : val} <span class="text-xs">${label}</span></span>
       </div>`;
     }).join('');
-    document.getElementById('retail-modal-body').innerHTML =
-      `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
+    return `<div class="flex justify-between text-xs text-gray-500 mb-2 pb-1 border-b border-gray-600">
         <span>日期</span><span>散戶合計（小台當量）</span>
       </div>` + rows;
-    document.getElementById('retail-modal').classList.remove('hidden');
+    });
   });
 }
 
@@ -1234,7 +1258,8 @@ function openStrategyModal() {
     if (!hist?.length) return;
     const fmt = v => (v == null ? '—' : (v >= 0 ? '+' : '') + Number(v).toLocaleString());
     const netColor = v => (v == null ? 'text-gray-400' : v > 0 ? 'text-red-400' : v < 0 ? 'text-green-400' : 'text-gray-400');
-    const rows = [...hist].reverse().slice(0, 20).map(r => {
+    showRangeModal('strategy-modal', n => `外資選擇權策略 近${n}天`, hist, list => {
+    const rows = list.map(r => {
       // 有原始 bc/sc/bp/sp 就即時用新邏輯回算（歷史存的 opt_strategy 是舊門檻），沒有才用存值
       const hasRaw = r.bc != null && r.sc != null && r.bp != null && r.sp != null;
       const st = hasRaw ? classifyStrategy(r.bc, r.sc, r.bp, r.sp) : null;
@@ -1249,7 +1274,7 @@ function openStrategyModal() {
         <td class="text-right py-1 font-bold ${color}">${label}</td>
       </tr>`;
     }).join('');
-    document.getElementById('strategy-modal-body').innerHTML = `
+    return `
       <table class="w-full text-xs">
         <thead><tr class="text-gray-500 border-b border-gray-600">
           <th class="text-left py-1 font-normal">日期</th>
@@ -1259,7 +1284,7 @@ function openStrategyModal() {
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
-    document.getElementById('strategy-modal').classList.remove('hidden');
+    });
   });
 }
 
@@ -1299,7 +1324,8 @@ function openOptionModal() {
     if (!hist?.length) return;
     const spFired = _spSignalDates(hist, data.recent_settlement_dates);
     const c = v => (v == null || v === '' ? '—' : Number(v).toLocaleString());
-    const rows = [...hist].reverse().slice(0, 20).map(r => {
+    showRangeModal('option-modal', n => `選擇權未平倉 近${n}天`, hist, list => {
+    const rows = list.map(r => {
       const badge = spFired.has(r.date)
         ? `<span class="mr-1 text-[10px] px-1 py-0.5 rounded bg-orange-900/60 text-orange-300 align-middle"
              title="外資賣Put口數與金額同增＝大資金看不跌（觀察用，未接入評分）">SP↑</span>` : '';
@@ -1312,7 +1338,7 @@ function openOptionModal() {
         <td class="text-right py-1 ${optColor(r.sp)}">${badge}${c(r.sp)}</td>
       </tr>`;
     }).join('');
-    document.getElementById('option-modal-body').innerHTML = `
+    return `
       <table class="w-full text-xs">
         <thead><tr class="text-gray-500 border-b border-gray-600">
           <th class="text-left py-1">日期</th>
@@ -1321,7 +1347,7 @@ function openOptionModal() {
           <th class="text-right py-1">BP<span class="text-gray-600">買Put</span></th>
           <th class="text-right py-1">SP<span class="text-gray-600">賣Put</span></th>
         </tr></thead><tbody>${rows}</tbody></table>`;
-    document.getElementById('option-modal').classList.remove('hidden');
+    });
   });
 }
 
@@ -1359,15 +1385,29 @@ function renderVol(key, vol, label) {
 }
 
 let _volData = null;
+// 某日的分級基準（混合）：有「之前 20 個交易日」者用該均值（不含當日，同後端 avg20 定義）；
+// 不足 20 日但落在最新 20 列內者沿用 fallback（目前 avg20）；更舊者回 null、不分級。歷史累積後自然全部轉為前者
+function priorAvgByDate(history, fallback) {
+  const out = {};
+  history.forEach((r, i) => {
+    const prior = history.slice(Math.max(0, i - 20), i);
+    out[r.date] = prior.length === 20 ? Math.round(prior.reduce((s, x) => s + x.range, 0) / 20)
+      : (i >= history.length - 20 ? fallback : null);
+  });
+  return out;
+}
+
 function openVolModal(key) {
   loadTaifexJson().then(data => {
     const vol = data?.volatility?.[key];
     if (!vol?.history) return;
-    const titles = { tx: '台指期 前20天波動', nq: 'Nasdaq 期貨 前20天波動' };
-    document.getElementById('vol-modal-title').textContent = titles[key] || '';
-    const rows = [...vol.history].reverse().map(r => {
-      const cat = r.range && vol.avg20
-        ? (r.range < vol.avg20 * 0.4 ? '低' : r.range < vol.avg20 * 0.7 ? '小' : r.range < vol.avg20 * 1.0 ? '中' : r.range <= vol.avg20 * 1.4 ? '大' : '高')
+    const names = { tx: '台指期', nq: 'Nasdaq 期貨' };
+    const avgOf = priorAvgByDate(vol.history, vol.avg20);
+    showRangeModal('vol-modal', n => `${names[key] || ''} 前${n}天波動`, vol.history, list => {
+    const rows = list.map(r => {
+      const avg = avgOf[r.date];
+      const cat = r.range && avg
+        ? (r.range < avg * 0.4 ? '低' : r.range < avg * 0.7 ? '小' : r.range < avg * 1.0 ? '中' : r.range <= avg * 1.4 ? '大' : '高')
         : '--';
       const c = CAT_COLOR[cat] || 'text-gray-300';
       return `<div class="flex justify-between items-center py-1 border-b border-gray-800">
@@ -1377,11 +1417,10 @@ function openVolModal(key) {
         <span class="w-6 text-right text-xs ${c}">${cat}</span>
       </div>`;
     }).join('');
-    document.getElementById('vol-modal-body').innerHTML =
-      `<div class="flex justify-between text-xs text-gray-500 mb-1 px-0">
+    return `<div class="flex justify-between text-xs text-gray-500 mb-1 px-0">
          <span>日期</span><span>高/低</span><span class="w-14 text-right">波動</span><span class="w-6"></span>
        </div>` + rows;
-    document.getElementById('vol-modal').classList.remove('hidden');
+    }, document.getElementById('vol-modal-title'));
   });
 }
 
@@ -1444,14 +1483,16 @@ function scheduleAutoRefresh() {
 function openSettlementModal() {
   loadTaifexJson().then(data => {
     const hist = data.settlement_history || [];
-    const recent = [...hist].slice(-20).reverse();   // 最新在上（與其他近20天彈窗一致）
     const settlementDate = data.settlement_date || '--';
-    document.getElementById('settlement-modal-title').textContent =
-      `結算比歷史（結算日 ${settlementDate}）`;
-    const body = document.getElementById('settlement-modal-body');
-    if (!recent.length) { body.innerHTML = '<div class="text-gray-400">暫無資料</div>'; }
-    else {
-      body.innerHTML = `
+    const titleEl = document.getElementById('settlement-modal-title');
+    const titleOf = n => `結算比歷史 近${n}天（結算日 ${settlementDate}）`;
+    if (!hist.length) {
+      titleEl.textContent = titleOf(0);
+      document.getElementById('settlement-modal-body').innerHTML = '<div class="text-gray-400">暫無資料</div>';
+      document.getElementById('settlement-modal').classList.remove('hidden');
+      return;
+    }
+    showRangeModal('settlement-modal', titleOf, hist, recent => `
         <table class="w-full text-xs text-right">
           <thead>
             <tr class="text-gray-500 border-b border-gray-700">
@@ -1482,9 +1523,7 @@ function openSettlementModal() {
               </tr>`;
             }).join('')}
           </tbody>
-        </table>`;
-    }
-    document.getElementById('settlement-modal').classList.remove('hidden');
+        </table>`, titleEl);
   });
 }
 function closeSettlementModal() {
@@ -1609,7 +1648,8 @@ function openInstModal() {
       const color = v >= 0 ? 'text-red-400' : 'text-green-400';
       return `<span class="${color}">${(v >= 0 ? '+' : '') + v.toFixed(1)}</span>`;
     };
-    const rows = [...hist].reverse().slice(0, 20).map(r => {
+    showRangeModal('inst-modal', n => `三大法人買賣超 近${n}天（億元）`, hist, list => {
+    const rows = list.map(r => {
       const vals = [r.foreign, r.trust, r.dealer];
       const total = vals.every(num) ? vals.reduce((a, b) => a + b, 0) : null;
       return `<tr class="border-b border-gray-800">
@@ -1620,8 +1660,7 @@ function openInstModal() {
         <td class="py-1 text-right font-bold">${cell(total)}</td>
       </tr>`;
     }).join('');
-    document.getElementById('inst-modal-body').innerHTML =
-      `<table class="w-full">
+    return `<table class="w-full">
         <thead><tr class="text-gray-500 border-b border-gray-600">
           <th class="py-1 text-left font-normal">日期</th>
           <th class="py-1 text-right font-normal">外資</th>
@@ -1630,7 +1669,7 @@ function openInstModal() {
           <th class="py-1 text-right font-normal">合計</th>
         </tr></thead><tbody>${rows}</tbody></table>
        <div class="text-gray-500 mt-2">紅＝買超、綠＝賣超；「--」＝該日資料尚未回補。</div>`;
-    document.getElementById('inst-modal').classList.remove('hidden');
+    });
   });
 }
 
@@ -2442,7 +2481,7 @@ function openGeoStressHistoryModal() {
       body.innerHTML = `<div class="text-xs text-gray-600 text-center py-4">歷史資料尚未累積（後端每日存一筆，需等下次排程）</div>`;
     } else {
       const zCell = z => z == null ? "—" : (z >= 0 ? "+" : "") + z.toFixed(2);
-      const rows = [...hist].reverse().map(r => {
+      const rows = [...hist].reverse().slice(0, 20).map(r => {
         const c = r.composite;
         const color = c == null ? "text-gray-500" : c >= 1.5 ? "text-red-400" : c >= 0 ? "text-yellow-400" : "text-green-400";
         return `<tr class="border-b border-gray-800">

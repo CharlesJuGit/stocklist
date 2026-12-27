@@ -10,6 +10,10 @@ from datetime import datetime, timezone, timedelta, date
 
 # ── TAIFEX CSV 公用 ───────────────────────────────────────────
 
+# 歷史序列保存筆數（畫面顯示天數另由前端截取）
+SERIES_KEEP = 60
+SETTLEMENT_KEEP = 100
+
 def fetch_csv(url):
     import time
     for attempt in range(3):
@@ -348,6 +352,21 @@ def fetch_bfi82u_day(dt_str, retries=3):
             "dealer": dealer, "total": total}
 
 
+def _recent_months(today, n: int) -> list:
+    """回傳含本月在內的最近 n 個月（各取一天），舊→新。"""
+    out = [today]
+    for _ in range(n - 1):
+        out.append(out[-1].replace(day=1) - timedelta(days=1))
+    return out[::-1]
+
+
+def merge_by_date(existing: list, fetched: list, keep: int = SERIES_KEEP) -> list:
+    """同日以新值覆蓋，只留最新 keep 筆。"""
+    by_date = {r["date"]: r for r in (existing or []) if r.get("date")}
+    by_date.update({r["date"]: r for r in (fetched or []) if r.get("date")})
+    return [by_date[d] for d in sorted(by_date)][-keep:]
+
+
 def backfill_inst_history(history, max_days=20):
     """settlement_history 近 max_days 筆補上三大法人現貨買賣超（億元），供近20天綜合評分回算
     與前端「三大法人 近20天」彈窗（P2-18）。
@@ -370,7 +389,7 @@ def backfill_inst_history(history, max_days=20):
 
 # ── 上市+上櫃 成交量（億元） ─────────────────────────────────
 
-def fetch_market_volume(n_days=45):
+def fetch_market_volume(n_days=45, months=2):
     """
     抓取上市（TWSE）＋上櫃（TPEx）每日成交金額，單位：億元。
     兩來源都是月表，抓「上月＋本月」避免月初只剩少數天數。
@@ -384,10 +403,10 @@ def fetch_market_volume(n_days=45):
 
     ctx = _ssl._create_unverified_context()
     today = _date.today()
-    prev_month_day = today.replace(day=1) - _td(days=1)
+    month_list = _recent_months(today, months)   # 預設上月＋本月；一次性回補才加大
 
     twse_by_date = {}
-    for ym in (prev_month_day, today):
+    for ym in month_list:
         url = (f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK"
                f"?date={ym.strftime('%Y%m01')}&response=json")
         for attempt in range(3):
@@ -411,7 +430,7 @@ def fetch_market_volume(n_days=45):
         print("TWSE volume 完全失敗（merge 後沿用既有資料）")
 
     tpex_by_date = {}
-    for ym in (prev_month_day, today):
+    for ym in month_list:
         roc = f"{ym.year - 1911}/{ym.month:02d}/01"
         url = f"https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date={roc}&response=json"
         for attempt in range(3):
@@ -447,7 +466,7 @@ def fetch_market_volume(n_days=45):
     return records[-n_days:] if len(records) >= n_days else records
 
 
-def merge_market_volume(existing: list, fetched: list, keep: int = 30) -> list:
+def merge_market_volume(existing: list, fetched: list, keep: int = SERIES_KEEP) -> list:
     """
     以日期合併新舊成交量記錄：新值非零才覆蓋，零或缺漏沿用舊值。
     單次抓取失敗（沉默回空/回零）不會再清掉整串歷史。
@@ -680,9 +699,9 @@ def fetch_market_breadth_margin():
     return breadth, margin
 
 
-def merge_market_breadth_margin(existing: list, today_record: dict | None, keep: int = 20) -> list:
+def merge_market_breadth_margin(existing: list, today_record: dict | None, keep: int = SERIES_KEEP) -> list:
     """
-    累積制（規格§3：20天=累積不回填）：今天已有記錄則覆蓋同日那筆（重跑同一天不重複），
+    累積制（不回填）：今天已有記錄則覆蓋同日那筆（重跑同一天不重複），
     否則附加新一筆；只留最新 keep 天。today_record=None（抓取失敗）時原樣返回，不假造。
     上線初期天數不足 keep 天時，原樣回傳目前累積的天數，不補假資料。
     🔴 P2-36補修：同日重算時逐欄 OR-fallback（新值 None 就沿用舊值），不整列覆蓋——
@@ -871,7 +890,7 @@ def fetch_tx_ohlc(n_days=25):
 # ── 台指期正價差（近月/次月/季月 vs 加權指數現貨）──────────────
 BASIS_MIN_VOL = 100  # 量 < 此值視為流動性薄，不顯示（避免舊掛單失真）
 
-def fetch_basis(n_days=20):
+def fetch_basis(n_days=20, batches=2, months=2):
     """近 n 交易日的台指期正價差：期貨各合約收盤 − 現貨加權指數。
     現貨＝TWSE FMTQIK 的發行量加權股價指數收盤（可靠，market_volume 同源）；
     期貨＝TAIFEX futDataDown 各到期月合約收盤（一般時段）。量薄合約不顯示。
@@ -879,11 +898,10 @@ def fetch_basis(n_days=20):
     import urllib.request as _u, urllib.parse as _up, collections, time as _time, ssl as _ssl
     ctx = _ssl._create_unverified_context()
     today = datetime.now()
-    prev = today.replace(day=1) - timedelta(days=1)
 
     # 1) 現貨收盤（發行量加權股價指數 = r[4]）
     spot = {}
-    for ym in (prev, today):
+    for ym in _recent_months(today, months):
         url = (f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK"
                f"?date={ym.strftime('%Y%m01')}&response=json")
         for attempt in range(3):
@@ -902,7 +920,7 @@ def fetch_basis(n_days=20):
 
     # 2) 期貨各合約收盤＋量（一般時段、純月份合約）
     fut = collections.defaultdict(dict)   # date -> {month: (close, vol)}
-    for b in range(2):
+    for b in range(batches):   # 每批 20 天；預設 2 批，一次性回補才加大
         e_b = today - timedelta(days=b * 20)
         s_b = e_b - timedelta(days=20)
         body = _up.urlencode({"down_type": "1", "commodity_id": "TX",
@@ -1065,7 +1083,7 @@ def classify(rng, avg):
         return "高"
 
 
-def build_vol_data(records, label):
+def build_vol_data(records, label, prev_history=None):
     if not records:
         return {}
     # 取前 20 天作為均值基礎（若不足 20 天就全用）
@@ -1081,7 +1099,7 @@ def build_vol_data(records, label):
         "yesterday": yesterday,
         "avg20":     avg,
         "category":  cat,
-        "history":   records[-20:],  # 最近 20 天（含昨日）供彈出視窗
+        "history":   merge_by_date(prev_history, records),  # 含昨日，累積保存；avg20 仍只取 20 天
     }
 
 
@@ -1422,13 +1440,13 @@ def fetch_settlement_history_backfill(n_days=30):
 def build_settlement_history(existing: list, today_entry: dict) -> list:
     """
     將今日 TAIFEX openapi 的資料 append 到歷史陣列。
-    若今日已存在則覆蓋（重跑時更新），最多保留 60 筆。
+    若今日已存在則覆蓋（重跑時更新），最多保留 SETTLEMENT_KEEP 筆。
     """
     today = today_entry["date"]
     history = [r for r in existing if r["date"] != today]
     history.append(today_entry)
     history.sort(key=lambda r: r["date"])
-    return history[-60:]
+    return history[-SETTLEMENT_KEEP:]
 
 
 # ── 主程式 ────────────────────────────────────────────────────
@@ -1731,11 +1749,12 @@ def main():
         print(f"geo_stress fetched: {geo_stress_today}")
     except Exception as e:
         print(f"geo_stress FAIL: {e}")
-    geo_stress_history = merge_market_breadth_margin(existing_json.get("geo_stress_history", []), geo_stress_today, keep=20)
+    geo_stress_history = merge_market_breadth_margin(existing_json.get("geo_stress_history", []), geo_stress_today)
     print(f"geo_stress_history 累積 → {len(geo_stress_history)} 天")
 
-    tx_vol = build_vol_data(tx_records, "TX")
-    nq_vol = build_vol_data(nq_records, "NQ")
+    prev_vol = existing_json.get("volatility", {})
+    tx_vol = build_vol_data(tx_records, "TX", prev_vol.get("tx", {}).get("history"))
+    nq_vol = build_vol_data(nq_records, "NQ", prev_vol.get("nq", {}).get("history"))
 
     # ── 結算比歷史 ───────────────────────────────────────────────
     existing_history = existing_json.get("settlement_history", [])
@@ -1851,6 +1870,8 @@ def main():
     if not basis or not basis.get("history"):
         print("basis 抓失敗，沿用既有資料")
         basis = existing_json.get("basis", {})
+    else:
+        basis["history"] = merge_by_date(existing_json.get("basis", {}).get("history"), basis["history"])
 
     # 財報行事曆（AlphaVantage EARNINGS_CALENDAR，只取下次財報「日期」；每天抓一次，1 請求）
     # 無自設 key 時用 demo（CALENDAR 端點 demo 即可抓全市場），確保時間一定抓得到

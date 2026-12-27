@@ -15,7 +15,8 @@ if not nq_records:
     print("NQ fetch 失敗，不更新")
     raise SystemExit(1)
 
-nq_vol = build_vol_data(nq_records, "NQ")
+nq_vol = build_vol_data(nq_records, "NQ",
+                        data.get("volatility", {}).get("nq", {}).get("history"))
 data.setdefault("volatility", {})["nq"] = nq_vol   # 防 volatility 鍵不存在時 KeyError
 data["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

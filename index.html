@@ -60,7 +60,7 @@
         <div class="text-xs text-gray-500">三大法人買賣超（億元）</div>
         <div class="flex flex-col items-end">
           <span class="text-xs text-gray-300" id="inst-date"></span>
-          <button onclick="openInstModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+          <button onclick="openInstModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
         </div>
       </div>
       <div class="grid grid-cols-4 gap-2 text-center text-sm" id="institute-row">
@@ -77,7 +77,7 @@
         <div class="text-xs text-gray-500">台指選擇權未平倉（口）</div>
         <div class="flex flex-col items-end">
           <span class="text-xs text-gray-300" id="opt-date"></span>
-          <button onclick="openOptionModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+          <button onclick="openOptionModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
         </div>
       </div>
       <div class="grid grid-cols-4 gap-2 text-center text-sm" id="options-row">
@@ -95,7 +95,7 @@
           <span class="text-gray-400 text-xs whitespace-nowrap">外資策略</span>
           <span id="opt-strategy" class="text-sm font-bold text-gray-400">--</span>
         </div>
-        <button onclick="openStrategyModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+        <button onclick="openStrategyModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
       </div>
       <div class="bg-gray-800 rounded p-2 mt-1 flex items-center gap-2">
         <span class="text-gray-400 text-xs whitespace-nowrap">P/C Ratio</span>
@@ -123,7 +123,7 @@
         <div class="bg-gray-800 rounded p-2">
           <div class="flex justify-between items-center mb-1">
             <span class="text-gray-400 text-xs">外資結算比</span>
-            <button onclick="openSettlementModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+            <button onclick="openSettlementModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
           </div>
           <div id="fut-ratio">--</div>
         </div>
@@ -136,7 +136,7 @@
         <div class="text-xs text-gray-500">散戶期貨淨部位（口）</div>
         <div class="flex flex-col items-end">
           <span class="text-xs text-gray-300" id="ret-date"></span>
-          <button onclick="openRetailModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+          <button onclick="openRetailModal()" class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center text-sm">
@@ -221,7 +221,7 @@
         <div class="flex justify-between items-center mb-2">
           <span class="text-sm font-bold text-gray-200">台指期 <span id="tx-latest-date" class="text-xs text-gray-500 font-normal"></span></span>
           <button onclick="openVolModal('tx')"
-            class="text-xs text-blue-400 hover:text-blue-300 underline">前20天 ▸</button>
+            class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
         </div>
         <div class="text-xs text-gray-400 mb-1">
           前日高：<span id="tx-high" class="text-white">--</span>
@@ -245,7 +245,7 @@
         <div class="flex justify-between items-center mb-2">
           <span class="text-sm font-bold text-gray-200">Nasdaq 期貨</span>
           <button onclick="openVolModal('nq')"
-            class="text-xs text-blue-400 hover:text-blue-300 underline">前20天 ▸</button>
+            class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
         </div>
         <div class="text-xs text-gray-400 mb-1">
           前日高：<span id="nq-high" class="text-white">--</span>
@@ -271,7 +271,7 @@
     <div class="flex justify-between items-center mb-2">
       <div class="text-sm font-bold text-gray-200">台指期正價差</div>
       <button onclick="openBasisModal()"
-        class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+        class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
     </div>
     <div class="text-xs text-gray-400 mb-1">期貨收盤 − 加權指數（點）；正=升水偏多</div>
     <div class="flex gap-6 items-end">
@@ -292,7 +292,7 @@
     <div class="flex justify-between items-center mb-2">
       <div class="text-sm font-bold text-gray-200">上市+上櫃 成交量</div>
       <button onclick="openVolumeModal()"
-        class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+        class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
     </div>
     <div class="text-xs text-gray-400 mb-1">前一日合計（億元）</div>
     <div class="flex gap-6 items-end">
@@ -317,7 +317,7 @@
     <div class="flex justify-between items-center mb-2">
       <div class="text-sm font-bold text-gray-200">漲跌家數比</div>
       <button onclick="openBreadthModal()"
-        class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+        class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
     </div>
     <div class="text-xs text-gray-400 mb-1">上漲÷下跌家數×100%（僅計股票，平盤不計）</div>
     <div class="flex gap-6 items-end">
@@ -338,7 +338,7 @@
     <div class="flex justify-between items-center mb-2">
       <div class="text-sm font-bold text-gray-200">融資維持率</div>
       <button onclick="openMarginModal()"
-        class="text-xs text-blue-400 hover:text-blue-300 underline">近20天 ▸</button>
+        class="text-xs text-blue-400 hover:text-blue-300 underline">20/60天 ▸</button>
     </div>
     <div class="text-xs text-gray-400 mb-1">Σ融資餘額(張)×收盤 ÷ 融資金額餘額 × 100%（自算，正常區間約130~170%）</div>
     <div class="flex gap-6 items-end">
@@ -733,7 +733,7 @@
       class="w-11 h-11 rounded-full bg-gray-700/90 hover:bg-gray-600 text-white text-lg shadow-lg backdrop-blur">↓</button>
   </div>
 
-  <script src="app.js?v=20260917"></script>
+  <script src="app.js?v=20261227d"></script>
   <script data-goatcounter="https://charlesju.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
   <script>
