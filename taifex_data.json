@@ -27,10 +27,10 @@
   },
   "settlement_date": "2027-01-20",
   "recent_settlement_dates": [
-    "2026-09-16",
     "2026-10-21",
     "2026-11-18",
-    "2026-12-16"
+    "2026-12-16",
+    "2027-01-20"
   ],
   "settlement_history": [
     {
@@ -2206,6 +2206,13 @@
       "twse_down": 412,
       "tpex_up": 499,
       "tpex_down": 284
+    },
+    {
+      "date": "2027-01-01",
+      "twse_up": null,
+      "twse_down": null,
+      "tpex_up": 499,
+      "tpex_down": 284
     }
   ],
   "margin_ratio": [
@@ -2522,6 +2529,14 @@
       "sp_z": -0.0944,
       "hormuz_z": 1.52,
       "composite": 0.7529
+    },
+    {
+      "date": "2027-01-01",
+      "oil_z": -0.3067,
+      "yield_z": 1.7065,
+      "sp_z": -0.0885,
+      "hormuz_z": 1.52,
+      "composite": 0.7521
     }
   ],
   "basis": {
@@ -2709,14 +2724,6 @@
     ]
   },
   "update_log": [
-    {
-      "at": "2026-10-22 01:13",
-      "trigger": "schedule",
-      "inst": "2026-10-21",
-      "fut": "2026-10-21",
-      "tx": "2026-10-21",
-      "nq": "2026-10-21"
-    },
     {
       "at": "2026-10-22 02:06",
       "trigger": "schedule",
@@ -5908,6 +5915,14 @@
       "fut": "2026-12-31",
       "tx": "2026-12-31",
       "nq": "2026-12-31"
+    },
+    {
+      "at": "2027-01-01 20:42",
+      "trigger": "schedule",
+      "inst": "2026-12-31",
+      "fut": "2026-12-31",
+      "tx": "2026-12-31",
+      "nq": "2026-12-31"
     }
   ],
   "daily_summary": [
@@ -6634,7 +6649,7 @@
     {
       "date": "2027-01-01",
       "first_same_day_inst_at": null,
-      "n_runs": 6,
+      "n_runs": 7,
       "latency_min": null,
       "stale": false,
       "is_trading_day": false
@@ -6675,11 +6690,11 @@
     ]
   },
   "index_ytd": {
-    "year": 2026,
-    "updated": "2026-12-31",
+    "year": 2027,
+    "updated": "2027-01-01",
     "otc": {
-      "high": 459.56,
-      "year": 2026
+      "high": 304.45,
+      "year": 2027
     },
     "mxf": {
       "high": 50265,
@@ -6688,5 +6703,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2027-01-01T03:00:05Z"
+  "updated_at": "2027-01-01T12:42:46Z"
 }
