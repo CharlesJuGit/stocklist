@@ -2725,14 +2725,6 @@
   },
   "update_log": [
     {
-      "at": "2026-10-22 17:21",
-      "trigger": "schedule",
-      "inst": "2026-10-22",
-      "fut": "2026-10-22",
-      "tx": "2026-10-22",
-      "nq": "2026-10-22"
-    },
-    {
       "at": "2026-10-22 18:03",
       "trigger": "schedule",
       "inst": "2026-10-22",
@@ -5923,6 +5915,14 @@
       "fut": "2026-12-31",
       "tx": "2026-12-31",
       "nq": "2026-12-31"
+    },
+    {
+      "at": "2027-01-02 00:54",
+      "trigger": "schedule",
+      "inst": "2026-12-31",
+      "fut": "2026-12-31",
+      "tx": "2026-12-31",
+      "nq": "2026-12-31"
     }
   ],
   "daily_summary": [
@@ -6653,11 +6653,19 @@
       "latency_min": null,
       "stale": false,
       "is_trading_day": false
+    },
+    {
+      "date": "2027-01-02",
+      "first_same_day_inst_at": null,
+      "n_runs": 1,
+      "latency_min": null,
+      "stale": false,
+      "is_trading_day": false
     }
   ],
   "stale": false,
   "earnings": {
-    "fetched": "2027-01-01",
+    "fetched": "2027-01-02",
     "list": [
       {
         "sym": "TSM",
@@ -6686,6 +6694,10 @@
       {
         "sym": "AMZN",
         "next": "2027-02-04"
+      },
+      {
+        "sym": "NVDA",
+        "next": "2027-02-24"
       }
     ]
   },
@@ -6703,5 +6715,5 @@
       "year": 2026
     }
   },
-  "updated_at": "2027-01-01T13:34:53Z"
+  "updated_at": "2027-01-01T16:54:28Z"
 }
